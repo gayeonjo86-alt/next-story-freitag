@@ -268,7 +268,7 @@
 (() => {
   const box = document.querySelector('[data-lockup-cycle]');
   if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const N = 12; let v = 0; let t = null; let n = 0;
+  const N = 13; let v = 0; let t = null; let n = 0;
   const tick = () => {
     n += 1;
     if (n % 20 === 0) { v = 0; box.dataset.v = 0; t = setTimeout(tick, 1600); return; }

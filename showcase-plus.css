@@ -607,18 +607,30 @@
 .px-lockup { align-items: flex-end; min-height: max(14rem, calc(560 * var(--u))); align-content: center; flex-wrap: nowrap; box-sizing: border-box; align-items: center; }
 .px-lockup .nsym { width: auto; height: max(4.2rem, calc(218 * var(--u))); overflow: visible; flex: none; }
 .px-lockup-word { display: block; font-family: Anton, sans-serif; font-size: max(3.2rem, calc(164 * var(--u))); line-height: 1; translate: 0 calc(16 * var(--u)); white-space: nowrap; min-width: 0; }
-.px-lockup[data-v="1"] .px-lockup-word { font-family: Jost, sans-serif; font-weight: 900; letter-spacing: -.03em; }
-.px-lockup[data-v="2"] .px-lockup-word { font-family: Jost, sans-serif; font-weight: 200; letter-spacing: .02em; }
-.px-lockup[data-v="3"] .px-lockup-word { font-family: Pretendard, sans-serif; font-weight: 600; letter-spacing: -.04em; }
-.px-lockup[data-v="4"] .px-lockup-word { font-family: Georgia, "Times New Roman", serif; font-style: italic; letter-spacing: -.02em; }
-.px-lockup[data-v="5"] .px-lockup-word { font-family: "Courier New", monospace; font-weight: 700; letter-spacing: -.05em; }
-.px-lockup[data-v="6"] .px-lockup-word { color: transparent; -webkit-text-stroke: 2px white; }
-.px-lockup[data-v="7"] .px-lockup-word { font-family: Jost, sans-serif; font-weight: 800; font-style: italic; letter-spacing: -.05em; }
-.px-lockup[data-v="8"] .px-lockup-word { text-transform: lowercase; }
-.px-lockup[data-v="9"] .px-lockup-word { font-family: Jost, sans-serif; font-weight: 500; letter-spacing: .14em; font-size: max(2.4rem, calc(120 * var(--u))); }
-.px-lockup[data-v="10"] .px-lockup-word { font-family: "Arial Black", Arial, sans-serif; font-weight: 900; letter-spacing: -.06em; }
-.px-lockup[data-v="11"] .px-lockup-word { color: var(--blue); }
-.px-lockup[data-v="11"] .nsym-body { fill: white; }
+@font-face { font-family: LkDelight; src: url("assets/lockup/archivo-black.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkHumane; src: url("assets/lockup/six-caps.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkEmberly; src: url("assets/lockup/dm-serif.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkMerchant; src: url("assets/lockup/cormorant.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkMango; src: url("assets/lockup/oswald.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkNohemi; src: url("assets/lockup/outfit.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkMorganite; src: url("assets/lockup/league-gothic.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkMeshed; src: url("assets/lockup/abril.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkMoniqa; src: url("assets/lockup/italiana.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkThunder; src: url("assets/lockup/big-shoulders.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkUnique; src: url("assets/lockup/sofia-xcond.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: LkBreak; src: url("assets/lockup/poiret.woff2") format("woff2"); font-display: block; }
+.px-lockup[data-v="1"] .px-lockup-word { font-family: LkDelight; letter-spacing: -.05em; font-size: max(2.6rem, calc(140 * var(--u))); }
+.px-lockup[data-v="2"] .px-lockup-word { font-family: LkHumane; letter-spacing: 0; font-size: max(4rem, calc(230 * var(--u))); }
+.px-lockup[data-v="3"] .px-lockup-word { font-family: LkEmberly; letter-spacing: -.02em; font-size: max(3rem, calc(160 * var(--u))); }
+.px-lockup[data-v="4"] .px-lockup-word { font-family: LkMerchant; font-weight: 300; letter-spacing: .02em; font-size: max(3rem, calc(170 * var(--u))); }
+.px-lockup[data-v="5"] .px-lockup-word { font-family: LkMango; font-weight: 600; letter-spacing: -.02em; font-size: max(3.2rem, calc(176 * var(--u))); }
+.px-lockup[data-v="6"] .px-lockup-word { font-family: LkNohemi; font-weight: 500; letter-spacing: -.04em; font-size: max(2.8rem, calc(150 * var(--u))); }
+.px-lockup[data-v="7"] .px-lockup-word { font-family: LkMorganite; letter-spacing: 0; font-size: max(3.6rem, calc(208 * var(--u))); }
+.px-lockup[data-v="8"] .px-lockup-word { font-family: LkMeshed; letter-spacing: -.03em; font-size: max(2.8rem, calc(150 * var(--u))); }
+.px-lockup[data-v="9"] .px-lockup-word { font-family: LkMoniqa; letter-spacing: -.02em; font-size: max(3rem, calc(170 * var(--u))); }
+.px-lockup[data-v="10"] .px-lockup-word { font-family: LkThunder; font-weight: 900; letter-spacing: -.03em; font-size: max(3.4rem, calc(190 * var(--u))); }
+.px-lockup[data-v="11"] .px-lockup-word { font-family: LkUnique; font-weight: 900; text-transform: lowercase; letter-spacing: -.01em; font-size: max(3.6rem, calc(210 * var(--u))); }
+.px-lockup[data-v="12"] .px-lockup-word { font-family: LkBreak; letter-spacing: .04em; font-size: max(2.8rem, calc(150 * var(--u))); }
 .px-js .px-lockup:not(.is-in) .nsym { translate: 0 30%; opacity: 0; }
 .px-lockup .nsym { transition: translate 1s var(--px-ease) .3s, opacity 1s .3s; }
 
