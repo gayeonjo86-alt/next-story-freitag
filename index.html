@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="가방에 남은 흔적은 누구의 이야기가 될까? FREITAG 브랜드 캠페인 NEXT STORY.">
+  <title>Nextstory</title>
+  <link rel="stylesheet" href="showcase.css?v=6">
+  <link rel="stylesheet" href="showcase-grid.css?v=1">
+  <script>if (/[?&]grid\b/.test(location.search)) document.documentElement.classList.add('show-grid');</script>
+  <script src="showcase.js?v=5" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">본문으로</a>
+  <div class="page-progress" aria-hidden="true"></div>
+  <main>
+    <h1 class="sr-only">NEXT STORY — FREITAG</h1>
+    <!-- Hero: FREITAG wordmark over fast-changing material photos (assets/hero, Unsplash License) -->
+    <section id="top" class="chapter hero" aria-label="FREITAG">
+      <div class="hero-stage" data-tone="photo">
+        <div class="hero-frames" aria-hidden="true">
+          <img class="hero-frame is-on" data-tone="photo" src="assets/hero/photo-01.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-02.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-03.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="dark" src="assets/hero/photo-04.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="light" src="assets/hero/photo-05.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-06.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-07.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="light" src="assets/hero/photo-08.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-09.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-10.webp" alt="" decoding="async">
+        </div>
+        <p class="hero-label">EXPERIENCE DESIGN</p>
+        <div class="hero-wordmark"><img src="assets/freitag-wordmark.png" width="1991" height="205" alt="FREITAG" fetchpriority="high"></div>
+        <a class="hero-scroll" href="#overview"><span aria-hidden="true"></span>스크롤하여 보기</a>
+      </div>
+    </section>
+
+    <!-- Overview: copy c1–c6 · image c8–c12 -->
+    <section id="overview" class="chapter " aria-label="Project overview">
+      <div class="composition" style="--extent:1004">
+        <div data-node-id="1726:66541" data-motion="text" class="layer font-body sized layer-text large-copy" style="line-height:0; --fs:40; color:#141414; --x:140; --y:200"><p class="keep-spaces" style="line-height:1.3">가방에 남은 흔적은 </p>
+          <p class="keep-spaces" style="line-height:1.3">누구의 이야기가 될까?</p></div>
+        <h2 data-node-id="1726:66542" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:140; --y:120">Project overview</h2>
+        <div data-node-id="1726:66551" data-motion="text" class="layer font-body sized layer-text" style="line-height:0; --fs:20; color:#1a1a1a; --x:140; --y:360"><p class="keep-spaces" style="line-height:calc(32 * var(--u))">FREITAG은 버려진 트럭 방수포와 안전벨트 등을 가방과 액세서리로 재탄생시키는</p>
+          <p class="keep-spaces" style="line-height:calc(32 * var(--u))">스위스 업사이클링 브랜드입니다. 소재의 색과 사용 흔적을 고유한 특징으로 살리며, </p>
+          <p class="keep-spaces" style="line-height:calc(32 * var(--u))">오래 쓰는 문화와 지속 가능한 소비를 제안한다는 점에서 캠페인 주제로 선정했습니다.</p></div>
+        <button data-node-id="1726:66552" data-motion="reveal" type="button" data-zoom="" aria-label="프라이탁 가방에 남은 서로 다른 흔적 확대" class="layer layer-image" style="--x:1120; --y:200; --w:660; --h:644"><img src="assets/img20260916136041.webp" alt="프라이탁 가방에 남은 서로 다른 흔적" decoding="async" class="design-img cover"></button>
+      </div>
+    </section>
+
+    <section id="transform" class="transformation dark" aria-labelledby="transform-title">
+      <div class="transform-pin">
+        <div class="transform-header">
+          <h2 id="transform-title">FROM TRUCK TO BAG</h2>
+          <p>스크롤을 움직여 방수포의 다음 이야기를 따라가세요.</p>
+        </div>
+        <canvas class="transform-art" width="1200" height="670" aria-hidden="true"></canvas>
+        <img class="transform-fallback" src="assets/transform-bag.webp" alt="파란 방수포를 재사용해 만든 프라이탁 메신저 백" loading="lazy">
+        <div class="transform-footer">
+          <div class="transform-control">
+            <label class="sr-only" for="transform-position">변환 진행 위치</label>
+            <input id="transform-position" type="range" min="0" max="1000" value="0" aria-valuetext="트럭 방수포">
+            <ol class="transform-steps">
+              <li><button data-position="0.09" type="button" aria-current="step">트럭 방수포</button></li>
+              <li><button data-position="0.43" type="button">재단과 접기</button></li>
+              <li><button data-position="0.89" type="button">프라이탁 가방</button></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand values: three equal 4-column modules (c1–c4 · c5–c8 · c9–c12) -->
+    <section id="values" class="chapter dark" aria-label="Brand Values">
+      <div class="composition" style="--extent:1040">
+        <div data-node-id="1726:66538" class="layer layer-shape values-backdrop" style="background-color:#090909; --x:0; --y:0; --w:1920; --h:1040"></div>
+        <h2 data-node-id="1726:66543" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#bdbdbd; --x:140; --y:120">Brand Values</h2>
+        <p data-node-id="1726:66553" data-motion="text" class="layer font-futura sized layer-text" style="line-height:0; --fs:25; color:white; --x:140; --y:696"><span class="font-futura" style="font-style:italic; line-height:calc(27 * var(--u))">(01)</span><span style="line-height:calc(27 * var(--u))"> CIRCULARITY - 순환</span></p>
+        <div data-node-id="1726:66554" data-motion="text" class="layer font-body sized layer-text wrap" style="--fs:20; line-height:calc(32 * var(--u)); color:#f2f2f2; --x:140; --y:752; --w:520"><p>버려진 소재에 새로운 쓰임과 가치를 부여하며, 제품의 사용이 끝난 뒤에도 다시 순환할 수 있는 지속 가능한 구조를 만들어갑니다.</p></div>
+        <div data-node-id="1726:66555" data-motion="text" class="layer font-body sized layer-text wrap" style="--fs:20; line-height:calc(32 * var(--u)); color:#f2f2f2; --x:700; --y:752; --w:520"><p>서로 다른 색, 질감, 마모와 사용 흔적을 지닌 방수포의 우연성이 결합되어, 같은 형태라도 세상에 단 하나뿐인 제품의 고유성을 만들어냅니다.</p></div>
+        <div data-node-id="1726:66556" data-motion="text" class="layer font-body sized layer-text wrap" style="--fs:20; line-height:calc(32 * var(--u)); color:#f2f2f2; --x:1260; --y:752; --w:520"><p>사용 과정에서 자연스럽게 남은 긁힘, 색 바램, 주름과 마모의 흔적을 지우지 않고 제품의 일부로 받아들여, 시간이 쌓일수록 더 깊어지는 디자인의 가치를 만들어냅니다.</p></div>
+        <p data-node-id="1726:66557" data-motion="text" class="layer font-futura sized layer-text" style="line-height:0; --fs:25; color:white; --x:700; --y:696"><span class="font-futura" style="font-style:italic; line-height:calc(27 * var(--u))">(02)</span><span style="line-height:calc(27 * var(--u))"> UNIQUENESS - 고유성</span></p>
+        <p data-node-id="1726:66558" data-motion="text" class="layer font-futura sized layer-text" style="line-height:0; --fs:25; color:white; --x:1260; --y:696"><span class="font-futura" style="font-style:italic; line-height:calc(27 * var(--u))">(03)</span><span style="line-height:calc(27 * var(--u))"> TRACE - 흔적</span></p>
+        <button data-node-id="1726:66559" data-motion="reveal" type="button" data-zoom="" aria-label="가방이 되기 전의 소재 확대" class="layer layer-image" style="--x:140; --y:240; --w:520; --h:416"><img src="assets/imgImage5.webp" alt="가방이 되기 전의 소재" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66560" data-motion="reveal" type="button" data-zoom="" aria-label="프라이탁 가방의 다양한 색과 패턴 확대" class="layer layer-image" style="--x:700; --y:240; --w:520; --h:416"><img src="assets/imgImage6.webp" alt="프라이탁 가방의 다양한 색과 패턴" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66561" data-motion="reveal" type="button" data-zoom="" aria-label="푸른 방수포에 남은 사용 흔적 확대" class="layer layer-image" style="--x:1260; --y:240; --w:520; --h:416"><img src="assets/imgImage7.webp" alt="푸른 방수포에 남은 사용 흔적" decoding="async" loading="lazy" class="design-img cover"></button>
+      </div>
+    </section>
+
+    <!-- Campaign: copy c1–c6 · symbol c7–c12 -->
+    <section id="campaign" class="chapter " aria-label="TRACE">
+      <div class="composition" style="--extent:1101">
+        <h2 data-node-id="1726:66544" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:140; --y:120">Brand Campaign</h2>
+        <div data-node-id="1726:66562" data-motion="text" class="layer font-body sized layer-text wrap" style="--fs:20; line-height:calc(32 * var(--u)); color:#1a1a1a; --x:140; --y:300; --w:800"><p>버려진 방수포는 프라이탁을 통해 하나의 가방이 되고, 사용자의 일상 속에서 새로운 흔적을 쌓아갑니다. TRACE는 이 흔적을 단순한 사용감이 아닌, 다음 사용자에게 이어지는 가방의 기록으로 바라보는 캠페인입니다.</p></div>
+        <h3 data-node-id="1726:66563" data-motion="text" class="layer font-anton sized layer-text large-copy campaign-title" style="line-height:1.1; --fs:72; color:#242424; --x:140; --y:200">TRACE : KEEP THE MARKS</h3>
+        <button data-node-id="1726:66564" data-motion="reveal" type="button" data-zoom="" aria-label="가방 소재로 표현한 순환 심벌 확대" class="layer layer-flex layer-image" style="--x:980; --y:200; --w:800; --h:741"><span class="design-rotation" style="rotate:4.76deg"><span class="image-box" style="width:calc(746 * var(--u)); height:calc(681 * var(--u))"><img src="assets/imgImage507.webp" alt="가방 소재로 표현한 순환 심벌" decoding="async" loading="lazy" class="design-img cover"></span></span></button>
+        <p data-node-id="1726:66565" data-motion="text" class="layer font-futura sized layer-text" style="font-weight:500; line-height:calc(32 * var(--u)); --fs:25; color:#313131; --x:140; --y:844">THE MESSAGE IS SIMPLE.</p>
+        <p data-node-id="1726:66566" data-motion="text" class="layer font-body sized layer-text" style="font-weight:600; line-height:calc(32 * var(--u)); --fs:28; color:#313131; --x:140; --y:892">흔적은 다음 이야기로 이어진다.</p>
+      </div>
+    </section>
+
+    <!-- Logo: symbol c1–c5 · monitor c6–c12 -->
+    <section id="logo" class="chapter " aria-label="Logo Type">
+      <div class="composition" style="--extent:1105">
+        <h2 data-node-id="1726:66545" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:140; --y:120">Logo Type</h2>
+        <button data-node-id="1726:66567" data-motion="reveal" type="button" data-zoom="" aria-label="NEXT STORY 워드마크가 표시된 모니터 확대" class="layer layer-image" style="--x:840; --y:240; --w:940; --h:705"><img src="assets/imgImage1402.webp" alt="NEXT STORY 워드마크가 표시된 모니터" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66578" type="button" data-zoom="" aria-label="NEXT STORY의 N 심벌 확대" class="layer layer-image" style="--x:140; --y:262; --w:660; --h:660"><img src="assets/imgImage1407.webp" alt="NEXT STORY의 N 심벌" decoding="async" loading="lazy" class="design-img cover"><canvas class="logo-motion" aria-hidden="true"></canvas></button>
+      </div>
+    </section>
+
+    <section id="color" class="chapter " aria-label="Color Board">
+      <div class="composition" style="--extent:1084">
+        <h2 data-node-id="1726:66546" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:140; --y:120">Color Board</h2>
+        <p data-node-id="1726:66549" data-motion="text" class="layer font-futura sized layer-text" style="font-style:italic; line-height:1.3; --fs:22; color:#404040; --x:140; --y:285">White</p>
+        <p data-node-id="1726:66550" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#404040; --x:140; --y:322">#FFFFFF</p>
+        <div data-node-id="1726:66568" data-motion="swatch" class="layer layer-shape" style="background-color:#cdcccc; --x:0; --y:423; --w:1920; --h:34"></div>
+        <div data-node-id="1726:66569" data-motion="swatch" class="layer layer-shape" style="background-color:#817f7f; --x:0; --y:457; --w:1920; --h:34"></div>
+        <div data-node-id="1726:66570" data-motion="swatch" class="layer layer-shape" style="background-color:#514d4d; --x:0; --y:491; --w:1920; --h:34"></div>
+        <div data-node-id="1726:66571" data-motion="swatch" class="layer layer-shape" style="background-color:#353333; --x:0; --y:525; --w:1920; --h:34"></div>
+        <div data-node-id="1726:66572" data-motion="swatch" class="layer layer-shape" style="background-color:#040000; --x:0; --y:559; --w:1920; --h:154"></div>
+        <div data-node-id="1726:66573" data-motion="swatch" class="layer layer-shape" style="background-color:#0097fd; --x:0; --y:713; --w:1920; --h:371"></div>
+        <p data-node-id="1726:66574" data-motion="text" class="layer font-futura sized layer-text" style="font-style:italic; line-height:1.3; --fs:22; color:#c0c0c0; --x:140; --y:625">Black</p>
+        <p data-node-id="1726:66575" data-motion="text" class="layer font-futura sized layer-text" style="font-style:italic; line-height:1.3; --fs:22; color:#040000; --x:140; --y:982">Vivid Blue</p>
+        <p data-node-id="1726:66576" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#c0c0c0; --x:140; --y:659">#040000</p>
+        <p data-node-id="1726:66577" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#040000; --x:140; --y:1016">#0097FD</p>
+      </div>
+    </section>
+
+    <!-- Typeface: specimen names c1 · samples c7 -->
+    <section id="type" class="chapter " aria-label="Typeface">
+      <div class="composition" style="--extent:1046">
+        <h2 data-node-id="1726:66547" data-motion="type" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:140; --y:120">Typeface</h2>
+        <p data-node-id="1726:66607" data-motion="type" class="layer font-futura sized layer-text" style="font-weight:500; line-height:1.3; --fs:30; color:#323232; --x:140; --y:236">KR.</p>
+        <p data-node-id="1726:66608" data-motion="type" class="layer font-specimen-kr sized layer-text" style="font-weight:500; line-height:1.3; --fs:40; color:#040000; --x:980; --y:386">가나다라마바사아자차카타파하</p>
+        <p data-node-id="1726:66609" data-motion="type" class="layer font-specimen-kr sized layer-text large-copy" style="font-weight:500; line-height:1.3; --fs:150; color:#040000; --x:140; --y:275">Pretendard</p>
+        <p data-node-id="1726:66610" data-motion="type" class="layer font-futura sized layer-text" style="font-weight:500; line-height:1.3; --fs:30; color:#323232; --x:140; --y:613">EN.</p>
+        <p data-node-id="1726:66611" data-motion="type" class="layer font-anton sized layer-text" style="line-height:1.3; --fs:40; color:#040000; --x:980; --y:780">Next Story</p>
+        <p data-node-id="1726:66612" data-motion="type" class="layer font-anton sized layer-text large-copy" style="line-height:1.3; --fs:150; color:#040000; --x:140; --y:662">Anton</p>
+      </div>
+    </section>
+
+    <!-- Moodboard: four 3-column frames, staggered 160 -->
+    <section id="mood" class="chapter " aria-label="Moodboard">
+      <div class="composition" style="--extent:1097">
+        <h2 data-node-id="1726:66548" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:140; --y:120">Moodboard</h2>
+        <button data-node-id="1726:66581" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 무드보드 확대" class="layer layer-image" style="--x:140; --y:240; --w:380; --h:537"><img src="assets/imgImage1408.webp" alt="NEXT STORY 무드보드" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66582" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 무드보드 확대" class="layer layer-image" style="--x:560; --y:400; --w:380; --h:537"><img src="assets/imgImage1409.webp" alt="NEXT STORY 무드보드" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66583" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 무드보드 확대" class="layer layer-image" style="--x:1400; --y:400; --w:380; --h:537"><img src="assets/imgImage1410.webp" alt="NEXT STORY 무드보드" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66584" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 무드보드 확대" class="layer layer-image" style="--x:980; --y:240; --w:380; --h:537"><img src="assets/imgImage1411.webp" alt="NEXT STORY 무드보드" decoding="async" loading="lazy" class="design-img cover"></button>
+      </div>
+    </section>
+
+    <section id="poster" class="chapter dark" aria-label="Poster">
+      <div class="composition" style="--extent:1920">
+        <button data-node-id="1726:66579" data-motion="wide" type="button" data-zoom="" aria-label="콘크리트 벽에 설치된 NEXT STORY 캠페인 포스터 세 점 확대" class="layer layer-image poster-backdrop" style="--x:0; --y:0; --w:1920; --h:1920"><img src="assets/imgImage1400.webp" alt="콘크리트 벽에 설치된 NEXT STORY 캠페인 포스터 세 점" decoding="async" loading="lazy" class="design-img cover"></button>
+        <h2 data-node-id="1726:66594" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:white; --x:140; --y:120">Poster</h2>
+        <div data-node-id="1726:66590" data-motion="text" class="layer font-body sized layer-text" style="line-height:0; --fs:20; color:#f2f2f2; --x:140; --y:176"><p class="keep-spaces" style="line-height:calc(32 * var(--u))">도시 속 사람들의 움직임과 화살표 형태의 N 심벌로 가방의 이야기가 다음 사용자에게 이어지는 과정을 </p>
+          <p class="keep-spaces" style="line-height:calc(32 * var(--u))">표현했습니다. 거친 콘크리트와 선명한 블루의 대비로 브랜드의 산업적 감성과 역동성을 강조했습니다.</p></div>
+      </div>
+    </section>
+
+    <!-- Instagram: feed c1–c6 · story c7–c12 -->
+    <section id="instagram" class="chapter " aria-label="Instagram">
+      <div class="composition" style="--extent:1200">
+        <div data-node-id="1726:66591" data-motion="text" class="layer font-body sized layer-text wrap" style="--fs:20; line-height:calc(32 * var(--u)); color:#1a1a1a; --x:140; --y:786; --w:800"><p>가방을 전달하고 새로운 기록을 남기는 장면을 통해 캠페인의 메시지를 전하는 인스타그램 콘텐츠입니다. 인물·제품 사진과 대담한 타이포그래피를 블루·블랙·화이트로 통일해 피드와 스토리가 하나의 캠페인으로 이어지도록 구성했습니다.</p></div>
+        <h2 data-node-id="1726:66595" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:140; --y:120">Instagram</h2>
+        <button data-node-id="1726:66604" data-motion="slide" type="button" data-zoom="" aria-label="NEXT STORY 인스타그램 피드 확대" class="layer layer-image" style="--x:140; --y:240; --w:800; --h:486"><img src="assets/imgImage1427.webp" alt="NEXT STORY 인스타그램 피드" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66605" data-motion="slide" type="button" data-zoom="" aria-label="NEXT STORY 인스타그램 스토리 확대" class="layer layer-image" style="--x:980; --y:240; --w:800; --h:800"><img src="assets/imgImage1429.webp" alt="NEXT STORY 인스타그램 스토리" decoding="async" loading="lazy" class="design-img cover"></button>
+      </div>
+    </section>
+
+    <section id="popup" class="chapter " aria-label="Pop-up exterior">
+      <div class="composition" style="--extent:1440">
+        <button data-node-id="1726:66585" data-motion="wide" type="button" data-zoom="" aria-label="NEXT STORY 캠페인 팝업 외관 확대" class="layer layer-image" style="--x:0; --y:0; --w:1920; --h:1440"><img src="assets/imgImage1406.webp" alt="NEXT STORY 캠페인 팝업 외관" decoding="async" loading="lazy" class="design-img cover"></button>
+      </div>
+    </section>
+
+    <!-- Pop-up rooms: zigzag of 7-column frames, c1–c7 / c6–c12 -->
+    <section id="popup-rooms" class="chapter " aria-label="Pop-up interiors">
+      <div class="composition" style="--extent:2932">
+        <div data-node-id="1726:66531" data-motion="slide" class="layer layer-image rooms-backdrop" style="--x:317; --y:589; --w:1322; --h:2194"><img src="assets/imgImage1421.webp" alt="" decoding="async" loading="lazy" class="design-img cover" style="opacity:.7"></div>
+        <p data-node-id="1726:66532" data-motion="text" class="layer font-anton sized layer-text" style="line-height:calc(33 * var(--u)); --fs:200; color:rgba(217,217,217,0.4); --x:140; --y:940">FROM</p>
+        <p data-node-id="1726:66533" data-motion="text" class="layer font-anton sized layer-text" style="line-height:calc(33 * var(--u)); --fs:200; color:rgba(217,217,217,0.4); --x:1260; --y:1560">TO</p>
+        <p data-node-id="1726:66534" data-motion="text" class="layer font-anton sized layer-text" style="line-height:calc(33 * var(--u)); --fs:200; color:rgba(217,217,217,0.4); --x:140; --y:1180">TRUCK</p>
+        <p data-node-id="1726:66535" data-motion="text" class="layer font-anton sized layer-text" style="line-height:calc(33 * var(--u)); --fs:200; color:rgba(217,217,217,0.4); --x:1260; --y:1800">BAG</p>
+        <p data-node-id="1726:66536" data-motion="text" class="layer font-anton sized layer-text" style="line-height:calc(33 * var(--u)); --fs:200; color:rgba(217,217,217,0.4); --x:140; --y:2180">WHO’S</p>
+        <p data-node-id="1726:66537" data-motion="text" class="layer font-anton sized layer-text" style="line-height:calc(33 * var(--u)); --fs:200; color:rgba(217,217,217,0.4); --x:140; --y:2420">NEXT?</p>
+        <button data-node-id="1726:66586" data-motion="slide" type="button" data-zoom="" aria-label="NEXT STORY 팝업 첫 번째 공간 확대" class="layer layer-image" style="--x:140; --y:240; --w:940; --h:529"><img src="assets/imgImage1413.webp" alt="NEXT STORY 팝업 첫 번째 공간" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66587" data-motion="slide" type="button" data-zoom="" aria-label="NEXT STORY 팝업 두 번째 공간 확대" class="layer layer-image" style="--x:840; --y:849; --w:940; --h:529"><img src="assets/imgImage1414.webp" alt="NEXT STORY 팝업 두 번째 공간" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66588" data-motion="slide" type="button" data-zoom="" aria-label="NEXT STORY 팝업 세 번째 공간 확대" class="layer layer-image" style="--x:140; --y:1458; --w:940; --h:529"><img src="assets/imgImage1415.webp" alt="NEXT STORY 팝업 세 번째 공간" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66589" data-motion="slide" type="button" data-zoom="" aria-label="NEXT STORY 팝업 네 번째 공간 확대" class="layer layer-image" style="--x:840; --y:2067; --w:940; --h:705"><img src="assets/imgImage1416.webp" alt="NEXT STORY 팝업 네 번째 공간" decoding="async" loading="lazy" class="design-img cover"></button>
+        <p data-node-id="1726:66600" data-motion="text" class="layer font-futura sized layer-text" style="font-style:italic; line-height:calc(27 * var(--u)); --fs:50; color:#3f3f3f; --x:140; --y:180">(01)</p>
+        <p data-node-id="1726:66601" data-motion="text" class="layer font-futura sized layer-text" style="font-style:italic; line-height:calc(27 * var(--u)); --fs:50; color:#3f3f3f; --x:840; --y:789">(02)</p>
+        <p data-node-id="1726:66602" data-motion="text" class="layer font-futura sized layer-text" style="font-style:italic; line-height:calc(27 * var(--u)); --fs:50; color:#3f3f3f; --x:140; --y:1398">(03)</p>
+        <p data-node-id="1726:66603" data-motion="text" class="layer font-futura sized layer-text" style="font-style:italic; line-height:calc(27 * var(--u)); --fs:50; color:#3f3f3f; --x:840; --y:2007">(04)</p>
+      </div>
+    </section>
+
+    <!-- Media: print c2–c7 · story c8–c11 -->
+    <section id="media" class="chapter " aria-label="Campaign media">
+      <div class="composition" style="--extent:1399">
+        <button data-node-id="1726:66636" type="button" data-zoom="" data-photo-print aria-label="NEXT STORY 캠페인 인쇄물 확대" class="layer layer-image" style="--x:280; --y:240; --w:800; --h:999">
+          <img src="assets/imgImage1448.webp" alt="NEXT STORY 캠페인 인쇄물" decoding="async" loading="lazy" class="design-img cover">
+          <span class="photo-flash" aria-hidden="true"></span>
+        </button>
+        <button data-node-id="1729:66656" data-motion="slide" type="button" data-zoom="" data-booth-story aria-label="NEXT STORY 캠페인 세로형 콘텐츠 확대" class="layer layer-image" style="--x:1120; --y:278; --w:520; --h:924">
+          <img src="assets/imgImage1451.webp" alt="NEXT STORY 캠페인 세로형 콘텐츠" decoding="async" loading="lazy" class="design-img cover">
+          <video class="story-boomerang" src="assets/booth-story-boomerang.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </button>
+      </div>
+    </section>
+
+    <!-- Goods collage: each object's left edge snapped to a column start -->
+    <section id="goods" class="chapter " aria-label="Campaign objects">
+      <div class="composition" style="--extent:2730">
+        <button data-node-id="1726:66619" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY N 심벌 굿즈 확대" class="layer layer-flex layer-image" style="--x:1120; --y:2006; --w:490.748; --h:490.748"><span class="design-rotation" style="rotate:-3.78deg"><span class="image-box" style="width:calc(461.31 * var(--u)); height:calc(461.31 * var(--u))"><img src="assets/imgImage1431.webp" alt="NEXT STORY N 심벌 굿즈" decoding="async" loading="lazy" class="design-img cover"></span></span></button>
+        <button data-node-id="1726:66620" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 굿즈 확대" class="layer layer-image" style="--x:700; --y:240; --w:787; --h:525"><img src="assets/imgImage1428.webp" alt="NEXT STORY 굿즈" decoding="async" loading="lazy" class="design-img cover"></button>
+        <button data-node-id="1726:66621" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 캠페인 굿즈 확대" class="layer layer-flex layer-image" style="--x:980; --y:763; --w:785.801; --h:625.661"><span class="design-rotation" style="rotate:15.43deg"><span class="image-box" style="width:calc(688.478 * var(--u)); height:calc(458.985 * var(--u))"><img src="assets/imgImage1438.webp" alt="NEXT STORY 캠페인 굿즈" decoding="async" loading="lazy" class="design-img cover"></span></span></button>
+        <button data-node-id="1726:66623" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 캠페인 굿즈 모음 확대" class="layer layer-flex layer-image" style="--x:140; --y:1526; --w:767.915; --h:970.81"><span class="design-rotation" style="rotate:-5.38deg"><span class="image-box" style="width:calc(685.607 * var(--u)); height:calc(910.572 * var(--u))"><img src="assets/imgImage1447.webp" alt="NEXT STORY 캠페인 굿즈 모음" decoding="async" loading="lazy" class="design-img cover"></span></span></button>
+        <button data-node-id="1726:66624" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 캠페인 인쇄 굿즈 확대" class="layer layer-flex layer-image" style="--x:840; --y:1500.01; --w:597.072; --h:597.072"><span class="design-rotation" style="rotate:19.86deg"><span class="image-box" style="width:calc(466.372 * var(--u)); height:calc(466.372 * var(--u))"><img src="assets/imgImage1433.webp" alt="NEXT STORY 캠페인 인쇄 굿즈" decoding="async" loading="lazy" class="design-img cover"></span></span></button>
+        <button data-node-id="1726:66625" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 캠페인 액세서리 확대" class="layer layer-flex layer-image" style="--x:1260; --y:1321; --w:501.221; --h:501.221"><span class="design-rotation" style="rotate:2.32deg"><span class="image-box" style="width:calc(482.078 * var(--u)); height:calc(482.078 * var(--u))"><img src="assets/imgImage1430.webp" alt="NEXT STORY 캠페인 액세서리" decoding="async" loading="lazy" class="design-img cover"></span></span></button>
+        <button data-node-id="1726:66626" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 캠페인 패키지 확대" class="layer layer-image" style="--x:140; --y:665; --w:749; --h:656"><span class="image-crop"><img src="assets/imgImage1445.webp" alt="NEXT STORY 캠페인 패키지" decoding="async" loading="lazy" class="design-img" style="height:245.99%; width:143.76%; left:-21.88%; top:-95.03%"></span></button>
+      </div>
+    </section>
+
+    <!-- App & Web: background photo removed; iMac drawn at real proportions, c2–c11 -->
+    <section id="digital" class="chapter " aria-label="App and Web">
+      <div class="composition" style="--extent:3606">
+        <div data-node-id="1726:66592" data-motion="text" class="layer font-body sized layer-text wrap" style="--fs:20; line-height:calc(32 * var(--u)); color:#1a1a1a; --x:1120; --y:176; --w:660"><p>가방과 함께한 일상을 기록하고, 다른 사용자의 이야기를 둘러봅니다. 내 가방의 기록부터 수선·교환 안내까지 일상 속 참여를 연결합니다.</p></div>
+        <div data-node-id="1726:66593" data-motion="text" class="layer font-body sized layer-text wrap" style="--fs:20; line-height:calc(32 * var(--u)); color:#1a1a1a; --x:140; --y:2177; --w:800"><p>캠페인 메시지와 다양한 가방 이야기를 한눈에 보여줍니다. 이야기 탐색에서 기록과 참여로 자연스럽게 이어지도록 구성했습니다.</p></div>
+        <h2 data-node-id="1726:66596" id="app" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:1120; --y:120">App</h2>
+        <h3 data-node-id="1726:66597" id="web" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:140; --y:2121">Web</h3>
+        <div data-node-id="1726:66613" data-motion="slide" class="app-spread-a layer device-spread" style="--x:140; --y:27; --w:897; --h:887">
+          <div data-node-id="1726:66614" class="layer layer-image" style="--x:0; --y:0; --w:897; --h:887"><div class="image-crop"><img src="assets/imgImage1436.webp" alt="NEXT STORY 앱 목업" decoding="async" loading="lazy" class="design-img" style="height:100%; width:197.77%; left:0; top:0"></div></div>
+          <div data-node-id="1726:66615" class="layer layer-image" style="--x:501; --y:283; --w:342; --h:281"><img src="assets/img202612021120421.webp" alt="" decoding="async" loading="lazy" class="design-img cover"></div>
+        </div>
+        <div data-node-id="1726:66616" data-motion="slide" class="app-spread-b layer device-spread" style="--x:903; --y:1114; --w:877; --h:887">
+          <div data-node-id="1726:66617" class="layer layer-image" style="--x:0; --y:0; --w:877; --h:887"><div class="image-crop"><img src="assets/imgImage1436.webp" alt="NEXT STORY 앱의 기록 화면" decoding="async" loading="lazy" class="design-img" style="height:100%; width:202.28%; left:-102.28%; top:0"></div></div>
+          <div data-node-id="1726:66618" class="layer layer-image" style="--x:34; --y:283; --w:345; --h:279"><div class="image-crop"><img src="assets/img202612021121141.webp" alt="" decoding="async" loading="lazy" class="design-img" style="height:100.16%; width:109.57%; left:-9.57%; top:-0.08%"></div></div>
+        </div>
+        <div data-node-id="1726:66622" data-motion="reveal" data-imac role="img" aria-label="NEXT STORY 웹 목업" class="layer imac-device" style="--x:280; --y:2300; --w:1360; --h:calc(1360 * 461 / 547)">
+          <span class="imac-body"><span class="imac-chin"><svg class="imac-logo" viewBox="0 0 100 120" aria-hidden="true"><mask id="imac-bite"><rect width="100" height="120" fill="#fff"/><circle cx="101" cy="62" r="15" fill="#000"/></mask><path mask="url(#imac-bite)" d="M50 40C58 34 74 32 84 40C94 48 96 64 93 78C89 96 78 112 68 114C61 115 57 111 50 111C43 111 39 115 32 114C22 112 11 96 7 78C4 64 6 48 16 40C26 32 42 34 50 40Z"/><path d="M52 31C52 19 60 10 71 7C71 19 63 29 52 31Z"/></svg></span></span>
+          <span class="imac-stand"></span>
+          <span class="imac-display"><span class="imac-home"><img src="assets/imac-home-2x.webp" width="2470" height="2128" alt="" decoding="async" loading="lazy"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="closing" class="chapter dark" aria-label="WHO’S NEXT?">
+      <div class="composition" style="--extent:900">
+        <div data-node-id="1726:66599" data-motion="wide" class="layer layer-image closing-art" style="--x:0; --y:0; --w:1920; --h:900">
+          <img src="assets/imgImage1425.webp" alt="WHO’S NEXT? · NEXT STORY" decoding="async" loading="lazy" class="design-img cover">
+          <div data-node-id="1726:66606" class="layer layer-shape" style="background-color:#1e1e1e; --x:1301; --y:734; --w:273; --h:51"></div>
+        </div>
+        <a class="back-to-top" href="#top">처음으로</a>
+      </div>
+    </section>
+  </main>
+  <template id="imac-screen">
+    <span class="imac-screen" aria-hidden="true">
+      <span class="imac-track">
+        <span class="imac-home"><img src="assets/imac-home-2x.webp" width="2470" height="2128" alt="" decoding="async"></span>
+        <img class="imac-stories" src="assets/imac-stories-full.webp" width="1952" height="5860" alt="" decoding="async">
+        <span class="imac-home"><img src="assets/imac-home-2x.webp" width="2470" height="2128" alt="" decoding="async"></span>
+      </span>
+    </span>
+  </template>
+  <dialog class="image-dialog" aria-label="캠페인 이미지 확대">
+    <div class="image-dialog-inner">
+      <button type="button" class="image-close" aria-label="이미지 닫기">×</button>
+      <img alt="">
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const stage = document.querySelector('.hero-stage');
+      if (!stage) return;
+      const frames = [...stage.querySelectorAll('.hero-frame')];
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      let index = 0, timer = 0, visible = true;
+      const show = (next) => {
+        frames[index].classList.remove('is-on');
+        index = next;
+        frames[index].classList.add('is-on');
+        stage.dataset.tone = frames[index].dataset.tone;
+      };
+      const sync = () => {
+        clearInterval(timer);
+        if (reduce.matches) { show(0); return; }
+        // About 3 changes per second: fast, but under the flashing-content limit.
+        if (visible && !document.hidden) timer = setInterval(() => show((index + 1) % frames.length), 340);
+      };
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(stage);
+      document.addEventListener('visibilitychange', sync);
+      reduce.addEventListener('change', sync);
+    })();
+  </script>
+</body>
+</html>
