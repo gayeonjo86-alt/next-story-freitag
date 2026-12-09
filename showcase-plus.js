@@ -335,7 +335,17 @@
 (() => {
   const sd = document.querySelector('.sd'); const stage = sd && sd.querySelector('[data-sd]');
   if (!stage) return;
-  const fit = () => stage.style.setProperty('--sd-s', sd.clientWidth / 1080);
+  // Map the 1000x625 site screen onto the display's screen corners (image px, 1080x820 base).
+  const screen = stage.querySelector('.sd-screen');
+  const quad = [[277, 61], [779, 68], [779, 417], [277, 377]];
+  const solve = (A, b) => { const n = b.length; for (let i = 0; i < n; i++) { let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r; [A[i], A[p]] = [A[p], A[i]]; [b[i], b[p]] = [b[p], b[i]]; for (let r = i + 1; r < n; r++) { const f = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; b[r] -= f * b[i]; } } const x = new Array(n); for (let i = n - 1; i >= 0; i--) { let t = b[i]; for (let c = i + 1; c < n; c++) t -= A[i][c] * x[c]; x[i] = t / A[i][i]; } return x; };
+  const fit = () => {
+    const k = sd.clientWidth / 1080; const W = 1000; const H = 625;
+    const src = [[0, 0], [W, 0], [W, H], [0, H]]; const A = []; const b = [];
+    src.forEach(([x, y], i) => { const [u, v] = [quad[i][0] * k, quad[i][1] * k]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); });
+    const [a, c, e, d, f, g, h, i2] = solve(A, b);
+    screen.style.setProperty('--sd-m', `matrix3d(${a},${d},0,${h},${c},${f},0,${i2},0,0,1,0,${e},${g},0,1)`);
+  };
   new ResizeObserver(fit).observe(sd); fit();
   new IntersectionObserver(([e]) => sd.classList.toggle('is-playing', e.isIntersecting), { threshold: .2 }).observe(sd);
 })();
