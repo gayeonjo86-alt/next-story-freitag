@@ -1163,3 +1163,9 @@ button.gx-tile { cursor: zoom-in; }
   .ig-story { flex: 0 0 72vw; scroll-snap-align: center; border-radius: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .ig-reel.is-play .ig-line img, .ig-reel.is-play .ig-bars b { animation: none; } }
+
+/* No boxes behind mockups: objects sit straight on the page, as large as the tile. */
+.gxs .gx-tile { background: none; overflow: visible; }
+.gxs .gx-tile > img { width: 100%; height: 100%; }
+.gxs .gx-obj { height: 100%; }
+.gxs .gx-tile.is-clip { overflow: hidden; }
