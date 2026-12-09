@@ -1354,3 +1354,7 @@ button.gx-tile { cursor: zoom-in; }
 @media (prefers-reduced-motion: reduce) { .sd-track { animation: none; } }
 .gd-pair.is-photos { margin-top: calc(16 * var(--u)); }
 .gd-pair.is-photos .gd-photo { aspect-ratio: 1182 / 1330; }
+
+/* App: faint FROM TRUCK TO BAG backdrop words */
+.app-bgword { margin: 0; font-size: calc(260 * var(--u)); line-height: .85; color: #f4f4f4; white-space: nowrap; pointer-events: none; z-index: 0; letter-spacing: .01em; }
+#digital .device-spread { z-index: 1; }
