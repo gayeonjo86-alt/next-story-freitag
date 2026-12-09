@@ -789,3 +789,11 @@
 .px-chain li:not(:last-child)::after { top: 0; bottom: auto; }
 .px-var.is-white { outline: 0; background: #f4f4f4; }
 .px-card:hover h4 { color: var(--blue); }
+
+/* Key visual as one large image, like the other showcase sections. */
+.px-kv-full { display: block; width: calc(100% + 2 * var(--px-m)); margin: 0 calc(-1 * var(--px-m)); padding: 0; border: 0; background: none; cursor: zoom-in; }
+.px-kv-full img { display: block; width: 100%; height: auto; }
+.px-kv-text { margin-top: calc(120 * var(--u)); }
+.px-kv-text .px-title { color: var(--blue); }
+.px-kv-text .px-body { color: #e0e0e0; }
+.px-kv-text .px-kv-rules { margin-top: 0; }

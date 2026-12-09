@@ -8,7 +8,7 @@
   <title>Nextstory</title>
   <link rel="stylesheet" href="showcase.css?v=6">
   <link rel="stylesheet" href="showcase-grid.css?v=2">
-  <link rel="stylesheet" href="showcase-plus.css?v=2">
+  <link rel="stylesheet" href="showcase-plus.css?v=3">
   <script>if (/[?&]grid\b/.test(location.search)) document.documentElement.classList.add('show-grid');</script>
   <script src="showcase.js?v=5" defer></script>
 </head>
@@ -389,33 +389,18 @@
     <!-- Key visual (new): annotated main KV and how it is applied -->
     <section id="keyvisual" class="px is-dark" aria-label="Key Visual">
       <h2 class="px-label">Key Visual</h2>
-      <div class="px-grid">
-        <div class="px-kv px-c1-8" data-px>
-          <img src="assets/imgImage1400.webp" alt="NEXT STORY 키비주얼 포스터 세 점" decoding="async" loading="lazy">
-          <button type="button" class="px-hot" style="--hx:21; --hy:46" data-kv="0" aria-label="WHO’S NEXT? 포스터 설명">1</button>
-          <button type="button" class="px-hot is-on" style="--hx:50; --hy:46" data-kv="1" aria-label="PASS IT ON. 포스터 설명">2</button>
-          <button type="button" class="px-hot" style="--hx:78.5; --hy:46" data-kv="2" aria-label="NEXT STORY 포스터 설명">3</button>
+      <button type="button" data-zoom="" class="px-kv-full" aria-label="NEXT STORY 키비주얼 포스터 세 점 확대" data-px><img src="assets/imgImage1400.webp" alt="NEXT STORY 키비주얼 포스터 세 점" decoding="async" loading="lazy"></button>
+      <div class="px-grid px-kv-text">
+        <div class="px-c1-6" data-px>
+          <h3 class="px-title font-anton">PASS IT ON.</h3>
+          <p class="px-body">비비드 블루 위에 N 심벌을 입체로 세운 포스터가 메인 키비주얼입니다. 차선을 따라 달려온 길이 위로 꺾여 다음으로 향하는 모습을 가장 단순하게 보여주고, 계단을 오르는 사람과 같은 방향으로 걷는 사람들의 장면이 그 흐름을 이어받습니다.</p>
         </div>
-        <div class="px-kv-copy px-c9-12" aria-live="polite">
-          <div class="px-kv-panel" data-kv-panel="0" hidden>
-            <span class="px-no">(01)</span><h3 class="font-anton">WHO’S NEXT?</h3>
-            <p>계단을 오르는 사람과 가방. 가방이 다음 장소, 다음 사람으로 옮겨 가는 순간을 담았습니다. 콘크리트 벽에 새긴 NEXT STORY가 도시의 일부처럼 보이게 했습니다.</p>
-          </div>
-          <div class="px-kv-panel" data-kv-panel="1">
-            <span class="px-no">(02)</span><h3 class="font-anton">PASS IT ON.</h3>
-            <p>메인 키비주얼입니다. 비비드 블루 위에 N 심벌을 입체로 세워, 차선을 따라 달려온 길이 위로 꺾여 다음으로 향하는 모습을 가장 단순하게 보여줍니다.</p>
-          </div>
-          <div class="px-kv-panel" data-kv-panel="2" hidden>
-            <span class="px-no">(03)</span><h3 class="font-anton">NEXT STORY</h3>
-            <p>위에서 내려다본 사람들이 서로 다른 프라이탁을 메고 같은 방향으로 걷습니다. 서로 다른 가방, 하나의 흐름을 보여줍니다.</p>
-          </div>
-          <ol class="px-kv-rules">
-            <li><b>Label</b>좌상단에 FREITAG 라벨 고정</li>
-            <li><b>Ground</b>비비드 블루 또는 콘크리트 그레이 바탕</li>
-            <li><b>Copy</b>하단 왼쪽 영문 카피, 오른쪽 국문 카피</li>
-            <li><b>Direction</b>화살표와 움직임은 항상 위 또는 오른쪽으로</li>
-          </ol>
-        </div>
+        <ol class="px-kv-rules px-c7-12" data-px>
+          <li><b>Label</b>좌상단에 FREITAG 라벨 고정</li>
+          <li><b>Ground</b>비비드 블루 또는 콘크리트 그레이 바탕</li>
+          <li><b>Copy</b>하단 왼쪽 영문 카피, 오른쪽 국문 카피</li>
+          <li><b>Direction</b>화살표와 움직임은 항상 위 또는 오른쪽으로</li>
+        </ol>
       </div>
 
       <p class="px-sub">Application</p>
