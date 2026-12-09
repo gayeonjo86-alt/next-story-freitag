@@ -316,3 +316,10 @@
   const req = () => { if (!raf) raf = requestAnimationFrame(render); };
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); render();
 })();
+
+// Colour system: rows wipe in, wheel spins into place.
+(() => {
+  const els = document.querySelectorAll('[data-cs], [data-cs-wheel]');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .2 });
+  els.forEach((el) => io.observe(el));
+})();

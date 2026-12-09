@@ -8,7 +8,7 @@
   <title>Nextstory</title>
   <link rel="stylesheet" href="showcase.css?v=6">
   <link rel="stylesheet" href="showcase-grid.css?v=3">
-  <link rel="stylesheet" href="showcase-plus.css?v=21">
+  <link rel="stylesheet" href="showcase-plus.css?v=22">
   <script>if (/[?&]grid\b/.test(location.search)) document.documentElement.classList.add('show-grid');</script>
   <script src="showcase.js?v=8" defer></script>
 </head>
@@ -184,26 +184,33 @@
       <p class="px-note px-center">Lockup — 심벌이 NEXT의 N 자리를 대신합니다.</p>
     </section>
 
-    <section id="color" class="px px-color" aria-label="Color">
+        <section id="color" class="px px-color2" aria-label="Color">
       <h2 class="px-label">Color</h2>
-      <div class="px-band is-main" data-px-band>
-        <div class="px-band-spec">
-          <b class="font-anton">VIVID BLUE</b>
-          <dl><div><dt>RGB</dt><dd>0 / 151 / 253</dd></div><div><dt>HEX</dt><dd>#0097FD</dd></div><div><dt>CMYK</dt><dd>100 / 40 / 0 / 1</dd></div></dl>
+      <div class="cs-wrap">
+        <div class="cs-table" data-cs>
+          <div class="cs-row is-big" style="--bg:#0097FD; color:white; --k:0"><span>Vivid Blue</span><span>CMYK: 100 / 40 / 0 / 1<br>RGB: 0 / 151 / 253<br>HEX: #0097FD</span><span>Primary</span></div>
+          <div class="cs-row is-big" style="--bg:#040000; color:white; --k:1"><span>Black</span><span>CMYK: 0 / 100 / 100 / 98<br>RGB: 4 / 0 / 0<br>HEX: #040000</span><span>Primary</span></div>
+          <div class="cs-row " style="--bg:#817F7F; color:white; --k:2"><span>Concrete Gray</span><span>RGB: 129 / 127 / 127</span><span>#817F7F</span></div>
+          <div class="cs-row is-line" style="--bg:#FFFFFF; color:#1a1a1a; --k:3"><span>White</span><span>RGB: 255 / 255 / 255</span><span>#FFFFFF</span></div>
+          <div class="cs-row " style="--bg:#F2F2F2; color:#1a1a1a; --k:4"><span>Grayscale</span><span>RGB: 242 / 242 / 242</span><span>#F2F2F2</span></div>
+          <div class="cs-row " style="--bg:#D9D9D9; color:#1a1a1a; --k:5"><span>Grayscale</span><span>RGB: 217 / 217 / 217</span><span>#D9D9D9</span></div>
+          <div class="cs-row " style="--bg:#BFBFBF; color:#1a1a1a; --k:6"><span>Grayscale</span><span>RGB: 191 / 191 / 191</span><span>#BFBFBF</span></div>
+          <div class="cs-row " style="--bg:#A6A6A6; color:#1a1a1a; --k:7"><span>Grayscale</span><span>RGB: 166 / 166 / 166</span><span>#A6A6A6</span></div>
+          <div class="cs-row " style="--bg:#8C8C8C; color:#f2f2f2; --k:8"><span>Grayscale</span><span>RGB: 140 / 140 / 140</span><span>#8C8C8C</span></div>
+          <div class="cs-row " style="--bg:#666666; color:#f2f2f2; --k:9"><span>Grayscale</span><span>RGB: 102 / 102 / 102</span><span>#666666</span></div>
+          <div class="cs-row " style="--bg:#404040; color:#f2f2f2; --k:10"><span>Grayscale</span><span>RGB: 64 / 64 / 64</span><span>#404040</span></div>
+          <div class="cs-row " style="--bg:#1A1A1A; color:#f2f2f2; --k:11"><span>Grayscale</span><span>RGB: 26 / 26 / 26</span><span>#1A1A1A</span></div>
         </div>
-        <div class="px-band-spec is-right">
-          <b class="font-anton">BLACK</b>
-          <dl><div><dt>RGB</dt><dd>4 / 0 / 0</dd></div><div><dt>HEX</dt><dd>#040000</dd></div><div><dt>CMYK</dt><dd>0 / 100 / 100 / 98</dd></div></dl>
-        </div>
-      </div>
-      <div class="px-band is-sub" data-px-band>
-        <div class="px-band-spec">
-          <b class="font-anton">WHITE</b>
-          <dl><div><dt>RGB</dt><dd>255 / 255 / 255</dd></div><div><dt>HEX</dt><dd>#FFFFFF</dd></div></dl>
-        </div>
-        <div class="px-band-spec is-right">
-          <b class="font-anton">CONCRETE GRAY</b>
-          <dl><div><dt>RGB</dt><dd>129 / 127 / 127</dd></div><div><dt>HEX</dt><dd>#817F7F</dd></div></dl>
+        <div class="cs-side">
+          <h3 class="cs-title">Brand Color</h3
+          ><p class="cs-desc">NEXT STORY의 프라이머리 컬러인 Vivid Blue는 위로 향하는 화살표처럼 가방이 다음 주인에게 이어지는 움직임과 에너지를 상징합니다. Black은 FREITAG의 산업적인 뿌리와 단단함을, Concrete Gray는 가방이 지나온 도시의 거리와 시간의 흔적을 담습니다. 무채색 스케일 위에 블루 한 가지만 강하게 써서 어떤 매체에서도 캠페인이 한눈에 보이도록 했습니다.</p>
+          <div class="cs-wheel" data-cs-wheel aria-hidden="true">
+            <div class="cs-disc"></div>
+            <svg viewBox="-100 -100 200 200"><line x1="-110" y1="0" x2="110" y2="0"/><line x1="0" y1="-110" x2="0" y2="110"/><line class="is-dash" x1="-78" y1="-78" x2="78" y2="78"/>
+              <line class="is-arm" x1="0" y1="0" x2="-31.7" y2="71.3"/><circle class="is-blue" cx="-31.7" cy="71.3" r="5.5"/>
+              <line class="is-arm" x1="0" y1="0" x2="-11" y2="24.6"/><circle class="is-gray" cx="-11" cy="24.6" r="5"/>
+              <circle class="is-black" cx="0" cy="0" r="4.5"/></svg>
+          </div>
         </div>
       </div>
     </section>
@@ -437,6 +444,6 @@
       reduce.addEventListener('change', sync);
     })();
   </script>
-  <script src="showcase-plus.js?v=13" defer></script>
+  <script src="showcase-plus.js?v=14" defer></script>
 </body>
 </html>
