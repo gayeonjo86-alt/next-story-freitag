@@ -797,3 +797,76 @@
 .px-kv-text .px-title { color: var(--blue); }
 .px-kv-text .px-body { color: #e0e0e0; }
 .px-kv-text .px-kv-rules { margin-top: 0; }
+
+/* --- Mockup gallery: Design Everywhere tiles + HuskyFox large images ------------- */
+.gxs {
+  position: relative;
+  padding: calc(120 * var(--u)) var(--px-m) calc(120 * var(--u));
+  background: white;
+  color: #1a1a1a;
+}
+.gx-intro { margin-bottom: calc(80 * var(--u)); }
+.gx-row { display: grid; gap: var(--px-g); margin-top: var(--px-g); }
+.gx-row:first-of-type { margin-top: 0; }
+.gx-1 { grid-template-columns: 1fr; }
+.gx-2 { grid-template-columns: 1fr 1fr; align-items: end; }
+.gx-right > .gx { grid-column: 2; }
+.gx-bleed { margin-left: calc(-1 * var(--px-m)); margin-right: calc(-1 * var(--px-m)); }
+.gx-bleed .gx-cap { padding: 0 var(--px-m); }
+.gx { margin: 0; }
+.gx-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: var(--ar, 4 / 5);
+  padding: 0;
+  border: 0;
+  background: var(--bg, #ecebe8);
+  overflow: hidden;
+}
+button.gx-tile { cursor: zoom-in; }
+.gx-tile > img {
+  width: var(--fit, 82%);
+  height: var(--fit, 82%);
+  object-fit: contain;
+  transition: scale 1.2s var(--px-ease);
+}
+.gx-tile.is-cover > img { width: 100%; height: 100%; object-fit: cover; }
+.gx-tile:hover > img { scale: 1.035; }
+.gx-obj {
+  position: relative;
+  display: block;
+  height: var(--h, 84%);
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.gx-obj .design-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gx-cap {
+  margin-top: calc(14 * var(--u));
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: max(.72rem, calc(16 * var(--u)));
+  color: var(--px-grey);
+}
+.gx-note { padding-bottom: calc(60 * var(--u)); }
+.gx-note .font-anton { margin: 0 0 calc(32 * var(--u)); font-size: max(2rem, calc(88 * var(--u))); line-height: 1; color: var(--blue); }
+.gx-words {
+  margin: 0 0 calc(80 * var(--u));
+  font-size: max(2rem, calc(112 * var(--u)));
+  line-height: 1;
+  white-space: nowrap;
+  color: #d9d9d9;
+}
+#popup-rooms.gxs { padding-top: calc(160 * var(--u)); }
+#media.gxs { padding-top: 0; }
+
+@media (max-width: 760px) {
+  .gxs { padding: 3rem var(--px-m); }
+  .gx-2 { grid-template-columns: 1fr; }
+  .gx-right > .gx { grid-column: 1; }
+  .gx-note { padding-bottom: 0; }
+}
