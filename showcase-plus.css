@@ -1181,3 +1181,6 @@ button.gx-tile { cursor: zoom-in; }
 .gxs .gx-tile > img { width: 100%; height: 100%; }
 .gxs .gx-obj { height: 100%; }
 .gxs .gx-tile.is-clip { overflow: hidden; }
+
+/* Moodboard: photos swoop in from both sides */
+#mood { overflow-x: clip; }

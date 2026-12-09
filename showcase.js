@@ -151,7 +151,8 @@ const nearbyLayers = new Set();
 const layerObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     const layer = entry.target;
-    if (entry.isIntersecting) {
+    // Swoop layers start off-screen sideways, so keep them tracked.
+    if (entry.isIntersecting || layer.dataset.motion === 'swoop') {
       nearbyLayers.add(layer);
     } else {
       nearbyLayers.delete(layer);
@@ -192,6 +193,12 @@ function updateLayers(viewHeight) {
     } else if (mode === 'drift') {
       y = 32 * entering + 22 * drift * side;
       opacity = mix(.38, 1, appeared);
+    } else if (mode === 'swoop') {
+      const e = interval(.98, .62, top / viewHeight);
+      const rest = 1 - e;
+      x = side * innerWidth * .55 * rest ** 1.8 / strength;
+      y = 0;
+      opacity = mix(.0, 1, Math.min(1, e * 1.6));
     } else if (mode === 'slide') {
       x = side * 62 * entering;
       y = 20 * entering;
