@@ -1,0 +1,34 @@
+name: Rebuild images in high quality
+
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "Space-separated image names (empty = all img*.webp)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  upscale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install tools
+        run: pip install -q opencv-contrib-python-headless pillow
+      - name: Download EDSR x2 model
+        run: curl -fsSL -o EDSR_x2.pb https://raw.githubusercontent.com/Saafke/EDSR_Tensorflow/master/models/EDSR_x2.pb
+      - name: Rebuild images
+        run: python scripts/hq-assets.py ${{ github.event.inputs.names }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || (git commit -m "Rebuild campaign images in high quality" && git pull --rebase && git push)
