@@ -349,3 +349,17 @@
   new ResizeObserver(fit).observe(sd); fit();
   new IntersectionObserver(([e]) => sd.classList.toggle('is-playing', e.isIntersecting), { threshold: .2 }).observe(sd);
 })();
+
+// Brand Strategy: each Market → Difference arrow draws with scroll.
+(() => {
+  const row = document.querySelector('[data-hs-arrows]');
+  if (!row || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const spans = [...row.children]; const clamp = (v) => Math.max(0, Math.min(1, v));
+  let raf = 0;
+  const render = () => {
+    raf = 0; const r = row.getBoundingClientRect(); const vh = innerHeight;
+    const p = clamp((vh * .9 - r.top) / (vh * .45));
+    spans.forEach((s, i) => s.style.setProperty('--d', clamp(p * 1.6 - i * .3).toFixed(3)));
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(render); }, { passive: true }); render();
+})();

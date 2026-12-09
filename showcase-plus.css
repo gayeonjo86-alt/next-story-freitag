@@ -1368,3 +1368,8 @@ button.gx-tile { cursor: zoom-in; }
 .ig-feed .gx-tile > img { object-fit: contain; object-position: 50% 100%; }
 .ig-feed .gx-note { align-self: center; }
 @media (max-width: 760px) { .ig-feed { grid-template-columns: 1fr; } }
+
+/* Brand Strategy: arrows draw down as you scroll */
+.px-js .hs-arrows span { background: linear-gradient(#1a1a1a, #1a1a1a) top / 100% calc(var(--d, 0) * 100%) no-repeat; }
+.px-js .hs-arrows span::after { opacity: clamp(0, (var(--d, 0) - .9) * 10, 1); translate: 0 calc((1 - var(--d, 0)) * -12px); }
+@media (prefers-reduced-motion: reduce) { .px-js .hs-arrows span { --d: 1 !important; } }
