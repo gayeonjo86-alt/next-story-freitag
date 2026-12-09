@@ -1184,3 +1184,4 @@ button.gx-tile { cursor: zoom-in; }
 
 /* Moodboard: photos swoop in from both sides */
 #mood { overflow-x: clip; }
+#mood [data-motion="swoop"] { transition: transform .9s cubic-bezier(.16, .8, .24, 1), opacity .9s ease-out; }

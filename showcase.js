@@ -194,11 +194,11 @@ function updateLayers(viewHeight) {
       y = 32 * entering + 22 * drift * side;
       opacity = mix(.38, 1, appeared);
     } else if (mode === 'swoop') {
-      const e = interval(.98, .62, top / viewHeight);
+      const e = interval(1.05, .2, top / viewHeight);
       const rest = 1 - e;
-      x = side * innerWidth * .55 * rest ** 1.8 / strength;
+      x = side * innerWidth * .6 * rest ** 1.15 / strength;
       y = 0;
-      opacity = mix(.0, 1, Math.min(1, e * 1.6));
+      opacity = mix(.0, 1, Math.min(1, e * 2.2));
     } else if (mode === 'slide') {
       x = side * 62 * entering;
       y = 20 * entering;
