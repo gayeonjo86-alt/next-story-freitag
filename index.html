@@ -8,6 +8,7 @@
   <title>Nextstory</title>
   <link rel="stylesheet" href="showcase.css?v=6">
   <link rel="stylesheet" href="showcase-grid.css?v=2">
+  <link rel="stylesheet" href="showcase-plus.css?v=1">
   <script>if (/[?&]grid\b/.test(location.search)) document.documentElement.classList.add('show-grid');</script>
   <script src="showcase.js?v=5" defer></script>
 </head>
@@ -35,6 +36,19 @@
         <div class="hero-wordmark"><img src="assets/freitag-wordmark.png" width="1991" height="205" alt="FREITAG" fetchpriority="high"></div>
         <a class="hero-scroll" href="#overview"><span aria-hidden="true"></span>스크롤하여 보기</a>
       </div>
+    </section>
+
+    <!-- Chapter 01 cover (new) -->
+    <section id="chapter-01" class="px-divider" data-chapter="01" data-chapter-title="OVERVIEW" aria-label="Chapter 01 OVERVIEW">
+      <div class="px-divider-inner">
+        <p class="px-divider-kicker">Chapter</p>
+        <p class="px-divider-num font-anton" aria-hidden="true"><span>0</span><span>1</span></p>
+        <h2 class="px-divider-title font-anton"><span>OVERVIEW</span></h2>
+        <p class="px-divider-kr">캠페인 배경과 시장, 경쟁 브랜드, 프라이탁의 현재</p>
+        <ol class="px-divider-list"><li>캠페인 배경</li><li>시장 조사</li><li>경쟁사 비교</li><li>브랜드 현황</li></ol>
+        <span class="px-divider-line" aria-hidden="true"></span>
+      </div>
+      <div class="px-divider-marquee font-anton" aria-hidden="true"><span>OVERVIEW — OVERVIEW — OVERVIEW — OVERVIEW — </span><span>OVERVIEW — OVERVIEW — OVERVIEW — OVERVIEW — </span></div>
     </section>
 
     <!-- Overview: copy c1–c6 · image c8–c12 -->
@@ -72,6 +86,96 @@
       </div>
     </section>
 
+    <!-- Research (new): market · competitors · brand status -->
+    <section id="research" class="px" aria-label="Research">
+      <h2 class="px-label">Research</h2>
+      <div class="px-grid">
+        <h3 class="px-title font-anton px-c1-8" data-px>WHY TRACE, WHY NOW?</h3>
+        <p class="px-lead px-c1-6" data-px>새 제품을 사기보다 오래 쓰고, 다시 쓰고, 다음 사람에게 넘기는 소비가 일상이 되고 있습니다. 시장의 흐름과 경쟁 브랜드, 프라이탁의 현재를 살펴보고 캠페인이 들어갈 빈자리를 찾았습니다.</p>
+      </div>
+
+      <p class="px-sub">Market</p>
+      <div class="px-grid px-cards">
+        <article class="px-card px-c1-4" data-px>
+          <span class="px-no">(01)</span>
+          <h4 class="font-anton">VALUE CONSUMPTION</h4>
+          <p class="px-card-kr">가치소비</p>
+          <p>가격보다 브랜드의 태도와 이야기를 보고 고르는 소비자가 늘고 있습니다. 2030 세대에게 구매는 자신의 가치관을 드러내는 방법이 되었습니다.</p>
+        </article>
+        <article class="px-card px-c5-8" data-px>
+          <span class="px-no">(02)</span>
+          <h4 class="font-anton">RE-COMMERCE</h4>
+          <p class="px-card-kr">리커머스</p>
+          <p>중고 거래와 교환이 익숙해지면서 한 제품이 여러 사람을 거치는 일이 자연스러워졌습니다. 제품의 ‘다음 주인’을 떠올리는 소비가 시작됐습니다.</p>
+        </article>
+        <article class="px-card px-c9-12" data-px>
+          <span class="px-no">(03)</span>
+          <h4 class="font-anton">UPCYCLING</h4>
+          <p class="px-card-kr">업사이클링</p>
+          <p>많은 패션 브랜드가 재고와 폐소재를 다시 쓰는 라인을 내놓고 있습니다. 하지만 대부분 ‘무엇으로 만들었는가’에서 이야기가 멈춥니다.</p>
+        </article>
+      </div>
+
+      <p class="px-sub">Competitors</p>
+      <div class="px-grid">
+        <figure class="px-map px-c1-6" data-px aria-label="경쟁 브랜드 포지셔닝 맵">
+          <div class="px-map-field">
+            <span class="px-axis px-axis-x" aria-hidden="true"></span>
+            <span class="px-axis px-axis-y" aria-hidden="true"></span>
+            <span class="px-axis-label px-x-min">같은 제품</span>
+            <span class="px-axis-label px-x-max">하나뿐인 제품</span>
+            <span class="px-axis-label px-y-max">사용자의 이야기</span>
+            <span class="px-axis-label px-y-min">소재의 이야기</span>
+            <svg class="px-map-arrow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M84 70 C 92 52, 92 34, 88 14" vector-effect="non-scaling-stroke"/></svg>
+            <button type="button" class="px-dot" style="--mx:18; --my:80"><span>친환경 SPA 라인</span><em>재활용 원단을 쓰지만 같은 제품을 대량으로 만듭니다.</em></button>
+            <button type="button" class="px-dot" style="--mx:34; --my:34"><span>Patagonia Worn Wear</span><em>수선과 중고 거래로 오래 쓰기를 제안하지만, 제품은 같은 모델입니다.</em></button>
+            <button type="button" class="px-dot" style="--mx:70; --my:64"><span>RE;CODE</span><em>재고 의류를 해체해 하나뿐인 옷을 만들지만, 이야기는 제작 과정에 머뭅니다.</em></button>
+            <button type="button" class="px-dot is-freitag" style="--mx:86; --my:72"><span>FREITAG 지금</span><em>모든 가방이 다른 방수포로 만들어지지만, 구매 이후의 이야기는 남지 않습니다.</em></button>
+            <button type="button" class="px-dot is-next" style="--mx:88; --my:12"><span>NEXT STORY</span><em>가방에 쌓인 흔적과 사용자의 이야기를 기록하고 다음 사용자에게 넘깁니다.</em></button>
+          </div>
+          <figcaption>점을 눌러 각 브랜드의 위치를 확인할 수 있습니다.</figcaption>
+        </figure>
+        <div class="px-c8-12" data-px>
+          <table class="px-table">
+            <thead><tr><th scope="col">브랜드</th><th scope="col">접근 방식</th><th scope="col">이야기가 멈추는 곳</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Patagonia Worn Wear</th><td>수선 · 중고 거래</td><td>같은 제품의 수명 연장</td></tr>
+              <tr><th scope="row">RE;CODE</th><td>재고 해체 · 재제작</td><td>제작 과정</td></tr>
+              <tr><th scope="row">친환경 SPA 라인</th><td>재활용 원단</td><td>소재 설명</td></tr>
+              <tr class="is-next"><th scope="row">NEXT STORY</th><td>사용 흔적의 기록 · 전달</td><td>다음 사용자에게 이어짐</td></tr>
+            </tbody>
+          </table>
+          <p class="px-quote">경쟁 브랜드가 <b>‘무엇으로 만들었는가’</b>를 말할 때, NEXT STORY는 <b>‘누가, 어떻게 썼는가’</b>를 말합니다.</p>
+        </div>
+      </div>
+
+      <p class="px-sub">FREITAG Now</p>
+      <div class="px-grid px-facts">
+        <div class="px-fact px-c1-3" data-px><p class="font-anton"><span data-count="1993">1993</span></p><p>취리히에서 프라이탁 형제가 트럭 방수포로 첫 가방을 만든 해</p></div>
+        <div class="px-fact px-c4-6" data-px><p class="font-anton">1 OF 1</p><p>방수포를 한 장씩 재단해 같은 가방이 존재하지 않는 구조</p></div>
+        <div class="px-fact px-c7-9" data-px><p class="font-anton">S.W.A.P.</p><p>돈 없이 가방을 서로 바꾸는 프라이탁의 교환 플랫폼</p></div>
+        <div class="px-fact is-gap px-c10-12" data-px><p class="font-anton">? ? ?</p><p>가방에 쌓인 흔적과 사용자의 이야기는 어디에도 기록되지 않음</p></div>
+      </div>
+      <div class="px-grid px-insight" data-px>
+        <p class="px-c1-5"><span class="px-tag">Problem</span>가방의 고유성은 ‘소재’에서 끝나고, 사용자가 남긴 흔적은 다음 주인에게 전해지지 않습니다.</p>
+        <span class="px-insight-arrow px-c6-7" aria-hidden="true">→</span>
+        <p class="px-c8-12"><span class="px-tag is-blue">Opportunity</span>흔적을 기록하고 다음 사용자에게 넘기는 경험을 만들면, 프라이탁의 순환은 제품을 넘어 이야기까지 이어집니다.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 02 cover (new) -->
+    <section id="chapter-02" class="px-divider" data-chapter="02" data-chapter-title="BRAND LANGUAGE" aria-label="Chapter 02 BRAND LANGUAGE">
+      <div class="px-divider-inner">
+        <p class="px-divider-kicker">Chapter</p>
+        <p class="px-divider-num font-anton" aria-hidden="true"><span>0</span><span>2</span></p>
+        <h2 class="px-divider-title font-anton"><span>BRAND LANGUAGE</span></h2>
+        <p class="px-divider-kr">브랜드를 말하는 방식</p>
+        <ol class="px-divider-list"><li>코어 밸류</li><li>브랜드 에센스</li><li>슬로건</li><li>키워드</li></ol>
+        <span class="px-divider-line" aria-hidden="true"></span>
+      </div>
+      <div class="px-divider-marquee font-anton" aria-hidden="true"><span>BRAND LANGUAGE — BRAND LANGUAGE — BRAND LANGUAGE — BRAND LANGUAGE — </span><span>BRAND LANGUAGE — BRAND LANGUAGE — BRAND LANGUAGE — BRAND LANGUAGE — </span></div>
+    </section>
+
     <!-- Brand values: three equal 4-column modules (c1–c4 · c5–c8 · c9–c12) -->
     <section id="values" class="chapter dark" aria-label="Brand Values">
       <div class="composition" style="--extent:1040">
@@ -89,6 +193,63 @@
       </div>
     </section>
 
+    <!-- Brand language (new): core value → essence → slogan → keywords -->
+    <section id="language" class="px" aria-label="Brand Language">
+      <h2 class="px-label">Brand Language</h2>
+      <ol class="px-chain" data-px>
+        <li><span>Core Value</span><b>CIRCULARITY · UNIQUENESS · TRACE</b></li>
+        <li><span>Brand Essence</span><b>TRACE AS VALUE</b></li>
+        <li><span>Slogan</span><b>WHO’S NEXT?</b></li>
+        <li><span>Keyword</span><b>CIRCULATE · RECORD · PASS</b></li>
+      </ol>
+
+      <div class="px-grid px-essence">
+        <p class="px-sub px-c1-12">Brand Essence</p>
+        <p class="px-huge font-anton px-c1-12" data-px data-px-fill>TRACE AS VALUE</p>
+        <p class="px-kr-head px-c1-6" data-px>흔적이 곧 가치가 된다</p>
+        <p class="px-body px-c7-12" data-px>순환, 고유성, 흔적. 프라이탁의 세 가지 가치를 하나로 모으면 ‘가방에 남은 흔적 자체가 가치’라는 생각에 닿습니다. NEXT STORY의 말과 디자인은 모두 이 에센스에서 출발합니다.</p>
+      </div>
+
+      <div class="px-grid px-slogan">
+        <p class="px-sub px-c1-12">Slogan</p>
+        <p class="px-huge font-anton is-blue px-c1-12" data-px>WHO’S NEXT?</p>
+        <p class="px-kr-head px-c1-6" data-px>이 가방의 다음 주인은 누구일까?</p>
+        <p class="px-body px-c7-12" data-px>가방을 끝이 아닌 ‘다음’이 있는 물건으로 바라보게 만드는 질문입니다. 슬로건은 매체에 따라 짧은 행동 문장으로 바뀌어 쓰입니다.</p>
+      </div>
+      <div class="px-ticker font-anton" aria-label="서브 카피">
+        <div class="px-ticker-track"><span>PASS IT ON.</span><span>SAME BAG. NEW PERSPECTIVE.</span><span>WRITE WHAT’S NEXT.</span><span>YOUR NEXT CHAPTER.</span><span>SAME MATERIAL. NEW STORIES.</span><span aria-hidden="true">PASS IT ON.</span><span aria-hidden="true">SAME BAG. NEW PERSPECTIVE.</span><span aria-hidden="true">WRITE WHAT’S NEXT.</span><span aria-hidden="true">YOUR NEXT CHAPTER.</span><span aria-hidden="true">SAME MATERIAL. NEW STORIES.</span></div>
+      </div>
+
+      <div class="px-grid px-keywords">
+        <p class="px-sub px-c1-6">Concept Keyword</p>
+        <p class="px-sub px-c7-12 px-hide-m">Design Keyword</p>
+        <div class="px-kw-list px-c1-6">
+          <button type="button" class="px-kw" data-px><span class="px-no">(01)</span><b class="font-anton">CIRCULATE</b><i>순환</i><em>버려진 방수포가 가방이 되고, 가방이 다시 다음 사람에게 가는 흐름</em></button>
+          <button type="button" class="px-kw" data-px><span class="px-no">(02)</span><b class="font-anton">RECORD</b><i>기록</i><em>긁힘과 주름, 색 바램을 지우지 않고 이야기로 남기는 일</em></button>
+          <button type="button" class="px-kw" data-px><span class="px-no">(03)</span><b class="font-anton">PASS</b><i>연결</i><em>내 가방의 이야기가 다음 사용자의 첫 장이 되는 연결</em></button>
+        </div>
+        <p class="px-sub px-c1-12 px-show-m">Design Keyword</p>
+        <div class="px-kw-list px-c7-12">
+          <button type="button" class="px-kw is-raw" data-px><span class="px-no">(01)</span><b class="font-anton">RAW</b><i>거친 소재감</i><em>방수포와 콘크리트의 질감을 꾸미지 않고 그대로 드러냅니다.</em></button>
+          <button type="button" class="px-kw is-bold" data-px><span class="px-no">(02)</span><b class="font-anton">BOLD</b><i>단단한 타이포</i><em>Anton의 굵은 대문자로 짧고 분명하게 말합니다.</em></button>
+          <button type="button" class="px-kw is-forward" data-px><span class="px-no">(03)</span><b class="font-anton">FORWARD <span aria-hidden="true">↗</span></b><i>앞으로 향하는 방향</i><em>위로 꺾이는 화살표와 비비드 블루로 ‘다음’을 신호합니다.</em></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 03 cover (new) -->
+    <section id="chapter-03" class="px-divider" data-chapter="03" data-chapter-title="CAMPAIGN & CONCEPT" aria-label="Chapter 03 CAMPAIGN & CONCEPT">
+      <div class="px-divider-inner">
+        <p class="px-divider-kicker">Chapter</p>
+        <p class="px-divider-num font-anton" aria-hidden="true"><span>0</span><span>3</span></p>
+        <h2 class="px-divider-title font-anton"><span>CAMPAIGN & CONCEPT</span></h2>
+        <p class="px-divider-kr">무엇을, 누구에게, 어떻게 말할 것인가</p>
+        <ol class="px-divider-list"><li>캠페인 컨셉</li><li>목표와 타깃</li><li>메시지</li><li>디자인 방향</li></ol>
+        <span class="px-divider-line" aria-hidden="true"></span>
+      </div>
+      <div class="px-divider-marquee font-anton" aria-hidden="true"><span>CAMPAIGN & CONCEPT — CAMPAIGN & CONCEPT — CAMPAIGN & CONCEPT — CAMPAIGN & CONCEPT — </span><span>CAMPAIGN & CONCEPT — CAMPAIGN & CONCEPT — CAMPAIGN & CONCEPT — CAMPAIGN & CONCEPT — </span></div>
+    </section>
+
     <!-- Campaign: copy c1–c6 · symbol c7–c12 -->
     <section id="campaign" class="chapter " aria-label="TRACE">
       <div class="composition" style="--extent:1101">
@@ -101,6 +262,65 @@
       </div>
     </section>
 
+    <!-- Campaign plan (new): goal · target · message · direction · flow -->
+    <section id="plan" class="px" aria-label="Campaign Plan">
+      <h2 class="px-label">Campaign Plan</h2>
+      <div class="px-grid px-plan">
+        <article class="px-plan-item px-c1-6" data-px>
+          <p class="px-sub">Goal</p>
+          <p class="px-kr-head">흔적을 가치로 보게 하고, 가방이 다음 사용자에게 이어지는 경험을 만든다.</p>
+          <ol class="px-steps">
+            <li><b>인식</b>사용 흔적을 결함이 아닌 가치로 보게 하는 관점 전환</li>
+            <li><b>참여</b>내 가방의 이야기를 기록하고 공유하는 참여</li>
+            <li><b>순환</b>교환과 팝업을 통해 가방을 다음 사용자에게 전달</li>
+          </ol>
+        </article>
+        <article class="px-plan-item px-c7-12" data-px>
+          <p class="px-sub">Target</p>
+          <ul class="px-target">
+            <li><b>2030 가치소비자</b>브랜드의 태도와 이야기를 보고 고르는 사람</li>
+            <li><b>프라이탁 사용자</b>이미 자신의 가방에 흔적을 쌓아온 사람</li>
+            <li><b>교환 · 중고 문화에 익숙한 사람</b>물건의 다음 주인을 자연스럽게 떠올리는 사람</li>
+          </ul>
+        </article>
+        <article class="px-plan-item px-c1-6" data-px>
+          <p class="px-sub">Message</p>
+          <p class="px-msg">흔적은 다음 이야기로 이어진다.</p>
+          <p class="px-body">가방에 남은 긁힘과 주름은 지워야 할 사용감이 아니라 다음 사용자에게 건네는 첫 페이지입니다. 모든 콘텐츠는 이 한 문장을 장면으로 바꾼 것이고, 마지막에는 늘 ‘WHO’S NEXT?’라는 질문으로 끝납니다.</p>
+        </article>
+        <article class="px-plan-item px-c7-12" data-px>
+          <p class="px-sub">Design Direction</p>
+          <dl class="px-direction">
+            <div><dt>Material</dt><dd>방수포와 콘크리트의 거친 질감을 그대로</dd></div>
+            <div><dt>Type</dt><dd>Anton의 굵은 대문자로 단단하게</dd></div>
+            <div><dt>Color</dt><dd>블랙·화이트 위에 비비드 블루로 ‘다음’을 신호</dd></div>
+            <div><dt>Form</dt><dd>위로 꺾이는 화살표와 도로의 차선</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <p class="px-sub">Campaign Flow</p>
+      <ol class="px-flow" data-px-flow>
+        <li><a href="#poster"><span class="px-no">(01)</span><b class="font-anton">SEE</b><i>발견</i><em>포스터와 인스타그램에서 ‘WHO’S NEXT?’ 질문을 만납니다.</em></a></li>
+        <li><a href="#popup"><span class="px-no">(02)</span><b class="font-anton">VISIT</b><i>경험</i><em>팝업스토어에서 다른 사람의 가방과 흔적을 직접 봅니다.</em></a></li>
+        <li><a href="#digital"><span class="px-no">(03)</span><b class="font-anton">RECORD</b><i>기록</i><em>앱과 웹에 내 가방의 흔적을 사진과 글로 남깁니다.</em></a></li>
+        <li><a href="#goods"><span class="px-no">(04)</span><b class="font-anton">PASS</b><i>전달</i><em>교환과 수선으로 가방과 이야기를 다음 사용자에게 넘깁니다.</em></a></li>
+      </ol>
+    </section>
+
+    <!-- Chapter 04 cover (new) -->
+    <section id="chapter-04" class="px-divider" data-chapter="04" data-chapter-title="LOGO & SYMBOL" aria-label="Chapter 04 LOGO & SYMBOL">
+      <div class="px-divider-inner">
+        <p class="px-divider-kicker">Chapter</p>
+        <p class="px-divider-num font-anton" aria-hidden="true"><span>0</span><span>4</span></p>
+        <h2 class="px-divider-title font-anton"><span>LOGO & SYMBOL</span></h2>
+        <p class="px-divider-kr">다음으로 향하는 N</p>
+        <ol class="px-divider-list"><li>캠페인 로고</li><li>심벌 구조</li><li>의미</li><li>모션</li></ol>
+        <span class="px-divider-line" aria-hidden="true"></span>
+      </div>
+      <div class="px-divider-marquee font-anton" aria-hidden="true"><span>LOGO & SYMBOL — LOGO & SYMBOL — LOGO & SYMBOL — LOGO & SYMBOL — </span><span>LOGO & SYMBOL — LOGO & SYMBOL — LOGO & SYMBOL — LOGO & SYMBOL — </span></div>
+    </section>
+
     <!-- Logo: symbol c1–c5 · monitor c6–c12 -->
     <section id="logo" class="chapter " aria-label="Logo Type">
       <div class="composition" style="--extent:1105">
@@ -108,6 +328,67 @@
         <button data-node-id="1726:66567" data-motion="reveal" type="button" data-zoom="" aria-label="NEXT STORY 워드마크가 표시된 모니터 확대" class="layer layer-image" style="--x:840; --y:240; --w:940; --h:705"><img src="assets/imgImage1402.webp" alt="NEXT STORY 워드마크가 표시된 모니터" decoding="async" loading="lazy" class="design-img cover"></button>
         <button data-node-id="1726:66578" type="button" data-zoom="" aria-label="NEXT STORY의 N 심벌 확대" class="layer layer-image" style="--x:140; --y:262; --w:660; --h:660"><img src="assets/imgImage1407.webp" alt="NEXT STORY의 N 심벌" decoding="async" loading="lazy" class="design-img cover"><canvas class="logo-motion" aria-hidden="true"></canvas></button>
       </div>
+    </section>
+
+    <!-- Symbol system (new): construction · meaning · motion · variations -->
+    <section id="symbol" class="px" aria-label="Symbol System">
+      <h2 class="px-label">Symbol System</h2>
+      <div class="px-grid">
+        <div class="px-sym-stage px-c1-6" data-mode="motion" data-px>
+          <svg class="nsym" viewBox="100 30 540 600" role="img" aria-label="NEXT STORY N 심벌">
+            <g class="nsym-guides"><line x1="0" y1="160" x2="720" y2="160"/><line x1="0" y1="205" x2="720" y2="205"/><line x1="0" y1="603" x2="720" y2="603"/><line x1="120" y1="0" x2="120" y2="700"/><line x1="218" y1="0" x2="218" y2="700"/><line x1="452" y1="0" x2="452" y2="700"/><line x1="557" y1="0" x2="557" y2="700"/><line x1="512" y1="0" x2="512" y2="700"/><line x1="60" y1="100" x2="700" y2="840"/><line x1="150" y1="40" x2="700" y2="700"/><line x1="380" y1="700" x2="700" y2="380"/><line x1="420" y1="40" x2="700" y2="320"/></g>
+            <path class="nsym-body" fill-rule="evenodd" d="M120 200L148 160L210 160L452 438L452 205L418 205L512 63L606 205L557 205L557 565L525 603L425 603L218 345L218 565L190 603L120 603Z M253 281L268 268L312 320L296 333Z M330 372L346 358L393 414L376 429Z M160 422L183 422L183 503L160 503Z"/>
+            <path class="nsym-outline" pathLength="1" d="M120 200L148 160L210 160L452 438L452 205L418 205L512 63L606 205L557 205L557 565L525 603L425 603L218 345L218 565L190 603L120 603Z"/>
+            <g class="nsym-lanes"><path d="M253 281L268 268L312 320L296 333Z"/><path d="M330 372L346 358L393 414L376 429Z"/><path d="M160 422L183 422L183 503L160 503Z"/></g>
+            <g class="nsym-dots"><circle cx="120" cy="200" r="4"/><circle cx="148" cy="160" r="4"/><circle cx="210" cy="160" r="4"/><circle cx="452" cy="438" r="4"/><circle cx="452" cy="205" r="4"/><circle cx="418" cy="205" r="4"/><circle cx="512" cy="63" r="4"/><circle cx="606" cy="205" r="4"/><circle cx="557" cy="205" r="4"/><circle cx="557" cy="565" r="4"/><circle cx="525" cy="603" r="4"/><circle cx="425" cy="603" r="4"/><circle cx="218" cy="345" r="4"/><circle cx="218" cy="565" r="4"/><circle cx="190" cy="603" r="4"/><circle cx="120" cy="603" r="4"/></g>
+            <g class="nsym-notes">
+              <g transform="translate(150 640)"><circle r="16"/><text dy="6">1</text></g>
+              <g transform="translate(300 300)"><circle r="16"/><text dy="6">2</text></g>
+              <g transform="translate(512 120)"><circle r="16"/><text dy="6">3</text></g>
+            </g>
+          </svg>
+          <div class="px-sym-tabs" role="tablist" aria-label="심벌 보기 방식">
+            <button type="button" role="tab" data-mode="construction" aria-selected="false">Construction</button>
+            <button type="button" role="tab" data-mode="meaning" aria-selected="false">Meaning</button>
+            <button type="button" role="tab" data-mode="motion" aria-selected="true">Motion</button>
+          </div>
+        </div>
+        <div class="px-c8-12 px-sym-copy">
+          <h3 class="px-title font-anton" data-px>THE N MOVES FORWARD</h3>
+          <p class="px-body" data-px>NEXT의 머리글자 N을 하나의 길로 그렸습니다. 왼쪽 아래에서 출발한 길이 사선을 따라 달리다 오른쪽에서 위로 꺾여 화살표가 됩니다. 가방이 지나온 시간과 앞으로 이어질 방향을 한 형태에 담았습니다.</p>
+          <ol class="px-meaning" data-px>
+            <li><span>1</span><b>N</b>NEXT의 머리글자. 캠페인 이름의 시작</li>
+            <li><span>2</span><b>Lane</b>방수포가 트럭에 실려 달려온 도로의 차선</li>
+            <li><span>3</span><b>Arrow</b>가방과 이야기가 다음 사용자에게 향하는 방향</li>
+          </ol>
+          <p class="px-note" data-px>심벌 주변에는 화살표 머리 높이만큼의 여백을 두고, 기울이거나 비율을 바꾸지 않습니다.</p>
+        </div>
+      </div>
+
+      <p class="px-sub">Variation</p>
+      <div class="px-grid px-variants">
+        <div class="px-var px-c1-3 is-white" data-px><svg class="nsym" viewBox="100 50 520 570" aria-hidden="true"><path class="nsym-body" fill-rule="evenodd" d="M120 200L148 160L210 160L452 438L452 205L418 205L512 63L606 205L557 205L557 565L525 603L425 603L218 345L218 565L190 603L120 603Z M253 281L268 268L312 320L296 333Z M330 372L346 358L393 414L376 429Z M160 422L183 422L183 503L160 503Z"/></svg><span>Blue on White</span></div>
+        <div class="px-var px-c4-6 is-blue" data-px><svg class="nsym" viewBox="100 50 520 570" aria-hidden="true"><path class="nsym-body" fill-rule="evenodd" d="M120 200L148 160L210 160L452 438L452 205L418 205L512 63L606 205L557 205L557 565L525 603L425 603L218 345L218 565L190 603L120 603Z M253 281L268 268L312 320L296 333Z M330 372L346 358L393 414L376 429Z M160 422L183 422L183 503L160 503Z"/></svg><span>White on Blue</span></div>
+        <div class="px-var px-c7-9 is-black" data-px><svg class="nsym" viewBox="100 50 520 570" aria-hidden="true"><path class="nsym-body" fill-rule="evenodd" d="M120 200L148 160L210 160L452 438L452 205L418 205L512 63L606 205L557 205L557 565L525 603L425 603L218 345L218 565L190 603L120 603Z M253 281L268 268L312 320L296 333Z M330 372L346 358L393 414L376 429Z M160 422L183 422L183 503L160 503Z"/></svg><span>Blue on Black</span></div>
+        <div class="px-var px-c10-12 is-grey" data-px><svg class="nsym" viewBox="100 50 520 570" aria-hidden="true"><path class="nsym-body" fill-rule="evenodd" d="M120 200L148 160L210 160L452 438L452 205L418 205L512 63L606 205L557 205L557 565L525 603L425 603L218 345L218 565L190 603L120 603Z M253 281L268 268L312 320L296 333Z M330 372L346 358L393 414L376 429Z M160 422L183 422L183 503L160 503Z"/></svg><span>Black on Concrete</span></div>
+      </div>
+      <div class="px-lockup" data-px>
+        <svg class="nsym px-lockup-n" viewBox="100 50 520 570" aria-hidden="true"><path class="nsym-body" fill-rule="evenodd" d="M120 200L148 160L210 160L452 438L452 205L418 205L512 63L606 205L557 205L557 565L525 603L425 603L218 345L218 565L190 603L120 603Z M253 281L268 268L312 320L296 333Z M330 372L346 358L393 414L376 429Z M160 422L183 422L183 503L160 503Z"/></svg><span class="font-anton">EXT STORY</span>
+      </div>
+      <p class="px-note px-center">Lockup — 심벌이 NEXT의 N 자리를 대신합니다.</p>
+    </section>
+
+    <!-- Chapter 05 cover (new) -->
+    <section id="chapter-05" class="px-divider" data-chapter="05" data-chapter-title="VISUAL GUIDE" aria-label="Chapter 05 VISUAL GUIDE">
+      <div class="px-divider-inner">
+        <p class="px-divider-kicker">Chapter</p>
+        <p class="px-divider-num font-anton" aria-hidden="true"><span>0</span><span>5</span></p>
+        <h2 class="px-divider-title font-anton"><span>VISUAL GUIDE</span></h2>
+        <p class="px-divider-kr">하나의 톤으로 묶는 규칙</p>
+        <ol class="px-divider-list"><li>컬러</li><li>타이포그래피</li><li>무드보드</li><li>그래픽 요소</li></ol>
+        <span class="px-divider-line" aria-hidden="true"></span>
+      </div>
+      <div class="px-divider-marquee font-anton" aria-hidden="true"><span>VISUAL GUIDE — VISUAL GUIDE — VISUAL GUIDE — VISUAL GUIDE — </span><span>VISUAL GUIDE — VISUAL GUIDE — VISUAL GUIDE — VISUAL GUIDE — </span></div>
     </section>
 
     <section id="color" class="chapter " aria-label="Color Board">
@@ -150,6 +431,97 @@
         <button data-node-id="1726:66583" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 무드보드 확대" class="layer layer-image" style="--x:1400; --y:400; --w:380; --h:537"><img src="assets/imgImage1410.webp" alt="NEXT STORY 무드보드" decoding="async" loading="lazy" class="design-img cover"></button>
         <button data-node-id="1726:66584" data-motion="drift" type="button" data-zoom="" aria-label="NEXT STORY 무드보드 확대" class="layer layer-image" style="--x:980; --y:240; --w:380; --h:537"><img src="assets/imgImage1411.webp" alt="NEXT STORY 무드보드" decoding="async" loading="lazy" class="design-img cover"></button>
       </div>
+    </section>
+
+    <!-- Graphic elements (new) -->
+    <section id="elements" class="px" aria-label="Graphic Elements">
+      <h2 class="px-label">Graphic Elements</h2>
+      <div class="px-grid px-elements">
+        <figure class="px-el px-c1-3" data-px>
+          <div class="px-el-art is-arrow" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 8 L82 50 L62 50 L62 92 L38 92 L38 50 L18 50 Z"/></svg></div>
+          <figcaption><b>Arrow</b>심벌의 화살표 머리를 떼어 방향 안내와 CTA에 씁니다.</figcaption>
+        </figure>
+        <figure class="px-el px-c4-6" data-px>
+          <div class="px-el-art is-lane" aria-hidden="true"><i class="px-lane-row"><span></span><span></span><span></span><span></span><span></span></i></div>
+          <figcaption><b>Lane</b>심벌 속 차선을 반복해 구분선과 진행 표시로 씁니다.</figcaption>
+        </figure>
+        <figure class="px-el px-c7-9" data-px>
+          <div class="px-el-art is-label" aria-hidden="true"><span class="font-anton">NEXT STORY</span></div>
+          <figcaption><b>Label</b>가방 라벨처럼 검은 띠에 이름을 얹어 브랜드를 표시합니다.</figcaption>
+        </figure>
+        <figure class="px-el px-c10-12" data-px>
+          <div class="px-el-art is-number" aria-hidden="true"><span class="font-anton" data-roll>No. 001</span></div>
+          <figcaption><b>Story Number</b>가방마다 이야기 번호를 붙여 기록이 이어짐을 보여줍니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Chapter 06 cover (new) -->
+    <section id="chapter-06" class="px-divider" data-chapter="06" data-chapter-title="KEY VISUAL" aria-label="Chapter 06 KEY VISUAL">
+      <div class="px-divider-inner">
+        <p class="px-divider-kicker">Chapter</p>
+        <p class="px-divider-num font-anton" aria-hidden="true"><span>0</span><span>6</span></p>
+        <h2 class="px-divider-title font-anton"><span>KEY VISUAL</span></h2>
+        <p class="px-divider-kr">캠페인의 얼굴</p>
+        <ol class="px-divider-list"><li>메인 키비주얼</li><li>구성 요소</li><li>적용 규칙</li></ol>
+        <span class="px-divider-line" aria-hidden="true"></span>
+      </div>
+      <div class="px-divider-marquee font-anton" aria-hidden="true"><span>KEY VISUAL — KEY VISUAL — KEY VISUAL — KEY VISUAL — </span><span>KEY VISUAL — KEY VISUAL — KEY VISUAL — KEY VISUAL — </span></div>
+    </section>
+
+    <!-- Key visual (new): annotated main KV and how it is applied -->
+    <section id="keyvisual" class="px is-dark" aria-label="Key Visual">
+      <h2 class="px-label">Key Visual</h2>
+      <div class="px-grid">
+        <div class="px-kv px-c1-8" data-px>
+          <img src="assets/imgImage1400.webp" alt="NEXT STORY 키비주얼 포스터 세 점" decoding="async" loading="lazy">
+          <button type="button" class="px-hot" style="--hx:21; --hy:46" data-kv="0" aria-label="WHO’S NEXT? 포스터 설명">1</button>
+          <button type="button" class="px-hot is-on" style="--hx:50; --hy:46" data-kv="1" aria-label="PASS IT ON. 포스터 설명">2</button>
+          <button type="button" class="px-hot" style="--hx:78.5; --hy:46" data-kv="2" aria-label="NEXT STORY 포스터 설명">3</button>
+        </div>
+        <div class="px-kv-copy px-c9-12" aria-live="polite">
+          <div class="px-kv-panel" data-kv-panel="0" hidden>
+            <span class="px-no">(01)</span><h3 class="font-anton">WHO’S NEXT?</h3>
+            <p>계단을 오르는 사람과 가방. 가방이 다음 장소, 다음 사람으로 옮겨 가는 순간을 담았습니다. 콘크리트 벽에 새긴 NEXT STORY가 도시의 일부처럼 보이게 했습니다.</p>
+          </div>
+          <div class="px-kv-panel" data-kv-panel="1">
+            <span class="px-no">(02)</span><h3 class="font-anton">PASS IT ON.</h3>
+            <p>메인 키비주얼입니다. 비비드 블루 위에 N 심벌을 입체로 세워, 차선을 따라 달려온 길이 위로 꺾여 다음으로 향하는 모습을 가장 단순하게 보여줍니다.</p>
+          </div>
+          <div class="px-kv-panel" data-kv-panel="2" hidden>
+            <span class="px-no">(03)</span><h3 class="font-anton">NEXT STORY</h3>
+            <p>위에서 내려다본 사람들이 서로 다른 프라이탁을 메고 같은 방향으로 걷습니다. 서로 다른 가방, 하나의 흐름을 보여줍니다.</p>
+          </div>
+          <ol class="px-kv-rules">
+            <li><b>Label</b>좌상단에 FREITAG 라벨 고정</li>
+            <li><b>Ground</b>비비드 블루 또는 콘크리트 그레이 바탕</li>
+            <li><b>Copy</b>하단 왼쪽 영문 카피, 오른쪽 국문 카피</li>
+            <li><b>Direction</b>화살표와 움직임은 항상 위 또는 오른쪽으로</li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="px-sub">Application</p>
+      <ul class="px-apply">
+        <li><a href="#poster"><span class="px-apply-img"><img src="assets/imgImage1400.webp" alt="" loading="lazy"></span><b>Poster</b><i>오프라인 옥외</i></a></li>
+        <li><a href="#instagram"><span class="px-apply-img"><img src="assets/imgImage1427.webp" alt="" loading="lazy"></span><b>Instagram</b><i>스토리 · 피드</i></a></li>
+        <li><a href="#popup"><span class="px-apply-img"><img src="assets/imgImage1406.webp" alt="" loading="lazy"></span><b>Pop-up Store</b><i>공간 경험</i></a></li>
+        <li><a href="#goods"><span class="px-apply-img"><img src="assets/imgImage1428.webp" alt="" loading="lazy"></span><b>Goods</b><i>캠페인 아이템</i></a></li>
+        <li><a href="#digital"><span class="px-apply-img"><img src="assets/imgImage1436.webp" alt="" loading="lazy"></span><b>App · Web</b><i>기록과 참여</i></a></li>
+      </ul>
+    </section>
+
+    <!-- Chapter 07 cover (new) -->
+    <section id="chapter-07" class="px-divider" data-chapter="07" data-chapter-title="CONTENTS & MOCKUP" aria-label="Chapter 07 CONTENTS & MOCKUP">
+      <div class="px-divider-inner">
+        <p class="px-divider-kicker">Chapter</p>
+        <p class="px-divider-num font-anton" aria-hidden="true"><span>0</span><span>7</span></p>
+        <h2 class="px-divider-title font-anton"><span>CONTENTS & MOCKUP</span></h2>
+        <p class="px-divider-kr">온라인과 오프라인으로 이어지는 이야기</p>
+        <ol class="px-divider-list"><li>포스터</li><li>인스타그램</li><li>팝업스토어</li><li>굿즈</li><li>앱 · 웹</li></ol>
+        <span class="px-divider-line" aria-hidden="true"></span>
+      </div>
+      <div class="px-divider-marquee font-anton" aria-hidden="true"><span>CONTENTS & MOCKUP — CONTENTS & MOCKUP — CONTENTS & MOCKUP — CONTENTS & MOCKUP — </span><span>CONTENTS & MOCKUP — CONTENTS & MOCKUP — CONTENTS & MOCKUP — CONTENTS & MOCKUP — </span></div>
     </section>
 
     <section id="poster" class="chapter dark" aria-label="Poster">
@@ -258,6 +630,10 @@
       </div>
     </section>
   </main>
+  <!-- Chapter index and view cursor (new) -->
+  <nav class="px-index" aria-label="챕터 이동" hidden><ol></ol></nav>
+  <div class="px-cursor" aria-hidden="true"><span>VIEW</span></div>
+
   <template id="imac-screen">
     <span class="imac-screen" aria-hidden="true">
       <span class="imac-track">
@@ -300,5 +676,6 @@
       reduce.addEventListener('change', sync);
     })();
   </script>
+  <script src="showcase-plus.js?v=1" defer></script>
 </body>
 </html>
