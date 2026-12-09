@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install tools
-        run: pip install -q opencv-contrib-python-headless pillow
+        run: pip install -q "opencv-contrib-python-headless==4.10.0.84" "numpy<2" pillow
       - name: Download EDSR x2 model
         run: curl -fsSL -o EDSR_x2.pb https://raw.githubusercontent.com/Saafke/EDSR_Tensorflow/master/models/EDSR_x2.pb
       - name: Rebuild images
