@@ -989,19 +989,17 @@ button.gx-tile { cursor: zoom-in; }
 }
 @media (prefers-reduced-motion: reduce) { .jt.is-final .jt-road-lane { animation: none; } }
 
-/* --- Scroll graphic: thin lane across the top with a small N (replaces the chapter index) --- */
-.px-index, .page-progress { display: none !important; }
+/* --- Scroll graphic: 1px line on the right with a small N riding down (replaces the chapter index) --- */
+.px-index { display: none !important; }
 .px-lane {
-  position: fixed; z-index: 12; left: 0; right: 0; top: 0; height: 2px;
-  background: repeating-linear-gradient(90deg, rgba(160,160,160,.35) 0 14px, transparent 14px 24px);
+  position: fixed; z-index: 12; right: 28px; top: 50%; translate: 0 -50%;
+  width: 1px; height: 220px; background: rgba(160, 160, 160, .45);
   pointer-events: none;
 }
-.px-lane-done {
-  position: absolute; inset: 0 auto 0 0; width: calc(var(--lane-p, 0) * 100%);
-  background: repeating-linear-gradient(90deg, var(--blue) 0 14px, transparent 14px 24px);
-}
+.px-lane-done { position: absolute; left: 0; top: 0; width: 1px; height: calc(var(--lane-p, 0) * 100%); background: var(--blue); }
 .px-lane-n {
-  position: absolute; top: 4px; left: calc(var(--lane-p, 0) * 100%);
-  width: 10px; height: 11px; translate: -50% 0;
+  position: absolute; left: 50%; top: calc(var(--lane-p, 0) * 100%);
+  width: 11px; height: 12px; translate: -50% -50%;
 }
 .px-lane-n path { fill: var(--blue); }
+@media (max-width: 760px) { .px-lane { right: 10px; height: 160px; } }
