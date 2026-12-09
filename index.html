@@ -8,7 +8,7 @@
   <title>Nextstory</title>
   <link rel="stylesheet" href="showcase.css?v=6">
   <link rel="stylesheet" href="showcase-grid.css?v=2">
-  <link rel="stylesheet" href="showcase-plus.css?v=7">
+  <link rel="stylesheet" href="showcase-plus.css?v=8">
   <script>if (/[?&]grid\b/.test(location.search)) document.documentElement.classList.add('show-grid');</script>
   <script src="showcase.js?v=5" defer></script>
 </head>
@@ -70,60 +70,6 @@
             </ol>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- From truck to bag: scroll story in six steps (new) -->
-    <section id="journey" class="jt" aria-label="From truck to bag">
-      <div class="jt-pin">
-        <div class="jt-head">
-          <p class="px-label">From Truck to Bag</p>
-          <ol class="jt-steps">
-            <li class="is-on"><b>01</b><span class="font-anton">THE ROAD</span><em>모든 이야기는 길 위에서 시작됩니다.</em></li>
-            <li><b>02</b><span class="font-anton">THE TRUCK</span><em>방수포는 수년간 도로를 달리며 긁힘과 얼룩을 얻습니다.</em></li>
-            <li><b>03</b><span class="font-anton">THE TARP</span><em>수명을 다한 방수포를 벗겨 씻고 펼칩니다.</em></li>
-            <li><b>04</b><span class="font-anton">THE CUT</span><em>어느 부분을 자르느냐에 따라 세상에 하나뿐인 가방이 됩니다.</em></li>
-            <li><b>05</b><span class="font-anton">THE BAG</span><em>조각을 꿰매고, 안전벨트로 스트랩을 답니다.</em></li>
-            <li><b>06</b><span class="font-anton">WHO’S NEXT?</span><em>흔적을 그대로 안고, 가방은 다음 사람에게 갑니다.</em></li>
-          </ol>
-        </div>
-        <svg class="jt-stage" viewBox="0 0 1600 900" role="img" aria-label="트럭 방수포가 가방이 되는 과정">
-          <defs><g id="jt-art">
-          <rect width="600" height="260" fill="#0f7fd9"/>
-          <rect y="150" width="600" height="46" fill="#f3f1ec"/>
-          <text x="34" y="132" class="jt-letters">ROUTE 93</text>
-          <g class="jt-spots"><circle cx="90" cy="80" r="14"/><circle cx="500" cy="180" r="18"/><circle cx="360" cy="210" r="10"/><circle cx="210" cy="50" r="8"/><circle cx="560" cy="60" r="9"/></g>
-          <g class="jt-scratch"><path d="M40 40 L120 52"/><path d="M70 200 L160 186"/><path d="M430 40 L520 60"/><path d="M460 210 L570 196"/><path d="M250 120 L300 150"/><path d="M330 30 L360 70"/><path d="M520 120 L590 112"/><path d="M100 120 L140 100"/><path d="M380 150 L440 140"/></g>
-          <g class="jt-eyelets"><circle cx="16" cy="244" r="5"/><circle cx="160" cy="244" r="5"/><circle cx="304" cy="244" r="5"/><circle cx="448" cy="244" r="5"/><circle cx="584" cy="244" r="5"/></g>
-        </g><clipPath id="jc-body"><rect x="290" y="20" width="300" height="220" rx="8"/></clipPath><clipPath id="jc-flap"><rect x="20" y="36" width="300" height="190" rx="14"/></clipPath>
-            <pattern id="jt-tread" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#1c1c1c"/><rect width="12" height="12" fill="#262626"/></pattern>
-          </defs>
-          <g class="jt-road">
-            <path class="jt-road-edge" pathLength="1" d="M0 690 H1600"/>
-            <path class="jt-road-edge" pathLength="1" d="M0 800 H1600"/>
-            <path class="jt-road-lane" d="M-80 745 H1680"/>
-          </g>
-          <g class="jt-truck">
-            <rect x="0" y="0" width="620" height="280" rx="6" fill="#2b2b2b"/>
-            <rect x="620" y="232" width="40" height="22" fill="#333"/>
-            <path d="M660 60 H800 Q840 60 852 110 L870 190 V280 H660 Z" fill="#e9e9e9"/>
-            <path d="M690 82 H790 Q812 82 822 112 L834 160 H690 Z" fill="#9fb6c8"/>
-            <rect x="840" y="214" width="34" height="18" rx="4" fill="#ffd23f"/>
-            <rect x="0" y="280" width="874" height="14" fill="#1a1a1a"/>
-            <g class="jt-wheels" fill="url(#jt-tread)" stroke="#0a0a0a" stroke-width="6">
-              <circle cx="90" cy="306" r="40"/><circle cx="190" cy="306" r="40"/><circle cx="500" cy="306" r="40"/><circle cx="760" cy="306" r="40"/>
-            </g>
-          </g>
-          <g class="jt-tarp"><use href="#jt-art"/></g>
-          <g class="jt-bag">
-            <path class="jt-strap" pathLength="1" d="M660 400 C 660 170, 940 170, 940 400"/>
-            <g class="jt-pieces"><g class="jt-piece" data-piece="body" data-r="290,20"><use href="#jt-art" clip-path="url(#jc-body)"/><rect class="jt-cut" x="290" y="20" width="300" height="220" rx="8" pathLength="1"/></g><g class="jt-piece" data-piece="flap" data-r="20,36"><use href="#jt-art" clip-path="url(#jc-flap)"/><rect class="jt-cut" x="20" y="36" width="300" height="190" rx="14" pathLength="1"/></g></g>
-            <rect class="jt-buckle" x="780" y="540" width="40" height="22" rx="4"/>
-            <path class="jt-stitch" pathLength="1" d="M660 418 H940 M660 418 V598 M940 418 V598"/>
-          </g>
-          <g class="jt-arrow"><path d="M1180 745 H1420 M1390 715 L1430 745 L1390 775"/></g>
-        </svg>
-        <div class="jt-bar" aria-hidden="true"><span></span></div>
       </div>
     </section>
 

@@ -943,7 +943,6 @@ button.gx-tile { cursor: zoom-in; }
 }
 
 /* --- From truck to bag: pinned six-step scroll story -------------------------- */
-#transform { display: none; }
 .jt { position: relative; height: 600svh; background: #090909; color: white; }
 .jt-pin {
   position: sticky; top: 0; height: 100svh; overflow: hidden;
