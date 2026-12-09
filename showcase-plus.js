@@ -160,5 +160,90 @@
     document.querySelector('.image-dialog')?.addEventListener('close', () => cursor.classList.remove('is-on'));
   }
 
+  // From truck to bag: scroll position drives every part of the drawing.
+  const jt = document.getElementById('journey');
+  if (jt) {
+    const q = (sel) => jt.querySelector(sel);
+    const truck = q('.jt-truck'), tarp = q('.jt-tarp'), bag = q('.jt-bag');
+    const pieces = [...jt.querySelectorAll('.jt-piece')].map((g) => {
+      const [rx, ry] = g.dataset.r.split(',').map(Number);
+      const end = g.dataset.piece === 'body' ? [650, 400] : [650, 378];
+      return { g, rx, ry, end, push: g.dataset.piece === 'body' ? 36 : -36 };
+    });
+    const steps = [...jt.querySelectorAll('.jt-steps li')];
+    const cuts = [0, 0.16, 0.34, 0.5, 0.66, 0.84, 1];
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+    const seg = (p, a, b) => ease(Math.max(0, Math.min(1, (p - a) / (b - a))));
+    const mix = (a, b, t) => a + (b - a) * t;
+    const set = (k, v) => jt.style.setProperty(k, v.toFixed(3));
+    const draw = (p) => {
+      set('--jp', p);
+      set('--road', seg(p, 0.02, 0.14));
+      set('--lane', -p * 2600);
+      set('--road-dim', 1 - 0.75 * seg(p, 0.36, 0.46) + 0.75 * seg(p, 0.86, 0.94));
+      // Truck: drives in, stops, then leaves without its tarp.
+      const tx = mix(-900, 363, seg(p, 0.12, 0.3)) + mix(0, 1400, seg(p, 0.4, 0.52));
+      const ty = 424;
+      truck.setAttribute('transform', `translate(${tx} ${ty})`);
+      set('--wear', 0.15 + 0.85 * seg(p, 0.18, 0.32));
+      // Tarp: rides on the trailer, then lifts off and lays flat.
+      const lift = seg(p, 0.34, 0.46);
+      const s = mix(1, 1.3, lift);
+      const ox = mix(Math.min(tx, 363) + 10, 410, lift), oy = mix(ty + 10, 140, lift);
+      const cut = seg(p, 0.5, 0.6), sep = seg(p, 0.6, 0.66), sew = seg(p, 0.68, 0.82);
+      tarp.setAttribute('transform', `translate(${ox} ${oy}) scale(${s})`);
+      tarp.style.opacity = String(1 - Math.max(0.8 * sep, sew));
+      set('--cut', cut * (1 - sew));
+      set('--pieces', p >= 0.5 ? 1 : 0);
+      pieces.forEach(({ g, rx, ry, end, push }) => {
+        const px0 = ox + push * sep, py0 = oy;
+        const k = mix(s, 1, sew);
+        const x = mix(px0, end[0] - rx, sew), y = mix(py0, end[1] - ry, sew);
+        g.setAttribute('transform', `translate(${x} ${y}) scale(${k})`);
+      });
+      set('--sew', seg(p, 0.74, 0.86));
+      set('--next', seg(p, 0.88, 0.96));
+      const grow = mix(1, 1.45, seg(p, 0.84, 0.94));
+      bag.setAttribute('transform', `translate(${-40 * seg(p, 0.9, 0.98)} ${-30 * seg(p, 0.84, 0.94)}) translate(800 500) scale(${grow}) translate(-800 -500)`);
+      jt.classList.toggle('is-final', p > 0.9 && !reduce.matches);
+      const idx = Math.max(0, cuts.findIndex((c, i) => p >= c && p < (cuts[i + 1] ?? 2)));
+      steps.forEach((li, i) => li.classList.toggle('is-on', i === Math.min(idx, steps.length - 1)));
+    };
+    let jtTick = false;
+    const jtUpdate = () => {
+      jtTick = false;
+      const r = jt.getBoundingClientRect();
+      const p = reduce.matches ? 1 : Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+      draw(p);
+    };
+    addEventListener('scroll', () => { if (!jtTick) { jtTick = true; requestAnimationFrame(jtUpdate); } }, { passive: true });
+    addEventListener('resize', jtUpdate);
+    jtUpdate();
+  }
+
+  // Keyword roll: one word at a time slides into the blue bar.
+  const roll = document.querySelector('.hs-roll-list');
+  if (roll) {
+    const words = [...roll.children];
+    words.forEach((w) => roll.append(w.cloneNode(true)));
+    words.forEach((w) => roll.append(w.cloneNode(true)));
+    const all = [...roll.children];
+    let i = words.length, rollTimer = 0;
+    const place = (animate) => {
+      roll.style.transition = animate ? '' : 'none';
+      roll.style.translate = `0 calc(var(--row) * ${2 - i})`;
+      all.forEach((w, k) => w.classList.toggle('is-mid', k === i));
+    };
+    place(false);
+    const step = () => {
+      i += 1; place(true);
+      if (i >= words.length * 2) setTimeout(() => { i -= words.length; place(false); }, 820);
+    };
+    new IntersectionObserver(([e]) => {
+      clearInterval(rollTimer);
+      if (e.isIntersecting && !reduce.matches) rollTimer = setInterval(step, 1500);
+    }).observe(roll);
+  }
+
   onScroll();
 })();
