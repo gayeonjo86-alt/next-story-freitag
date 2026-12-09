@@ -7,7 +7,7 @@
   <meta name="description" content="가방에 남은 흔적은 누구의 이야기가 될까? FREITAG 브랜드 캠페인 NEXT STORY.">
   <title>Nextstory</title>
   <link rel="stylesheet" href="showcase.css?v=6">
-  <link rel="stylesheet" href="showcase-grid.css?v=1">
+  <link rel="stylesheet" href="showcase-grid.css?v=2">
   <script>if (/[?&]grid\b/.test(location.search)) document.documentElement.classList.add('show-grid');</script>
   <script src="showcase.js?v=5" defer></script>
 </head>
@@ -18,18 +18,18 @@
     <h1 class="sr-only">NEXT STORY — FREITAG</h1>
     <!-- Hero: FREITAG wordmark over fast-changing material photos (assets/hero, Unsplash License) -->
     <section id="top" class="chapter hero" aria-label="FREITAG">
-      <div class="hero-stage" data-tone="photo">
+      <div class="hero-stage" data-tone="photo" style="--ink:#ffd23f; --ink-blend:normal">
         <div class="hero-frames" aria-hidden="true">
-          <img class="hero-frame is-on" data-tone="photo" src="assets/hero/photo-01.webp" alt="" decoding="async">
-          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-02.webp" alt="" decoding="async">
-          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-03.webp" alt="" decoding="async">
-          <img class="hero-frame" data-tone="dark" src="assets/hero/photo-04.webp" alt="" decoding="async">
-          <img class="hero-frame" data-tone="light" src="assets/hero/photo-05.webp" alt="" decoding="async">
-          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-06.webp" alt="" decoding="async">
-          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-07.webp" alt="" decoding="async">
-          <img class="hero-frame" data-tone="light" src="assets/hero/photo-08.webp" alt="" decoding="async">
-          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-09.webp" alt="" decoding="async">
-          <img class="hero-frame" data-tone="photo" src="assets/hero/photo-10.webp" alt="" decoding="async">
+          <img class="hero-frame is-on" data-tone="photo" data-ink="#ffd23f" data-blend="normal" src="assets/hero/photo-01.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" data-ink="#f3e3cf" data-blend="normal" src="assets/hero/photo-02.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" data-ink="#dcf56a" data-blend="normal" src="assets/hero/photo-03.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="dark" data-ink="#ff4a1c" data-blend="normal" src="assets/hero/photo-04.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="light" data-ink="#14224f" data-blend="normal" src="assets/hero/photo-05.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" data-ink="#ff8a3d" data-blend="normal" src="assets/hero/photo-06.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" data-ink="#c4e8ff" data-blend="normal" src="assets/hero/photo-07.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="light" data-ink="#e0401f" data-blend="multiply" src="assets/hero/photo-08.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" data-ink="#f4c542" data-blend="normal" src="assets/hero/photo-09.webp" alt="" decoding="async">
+          <img class="hero-frame" data-tone="photo" data-ink="#ffffff" data-blend="difference" src="assets/hero/photo-10.webp" alt="" decoding="async">
         </div>
         <p class="hero-label">EXPERIENCE DESIGN</p>
         <div class="hero-wordmark"><img src="assets/freitag-wordmark.png" width="1991" height="205" alt="FREITAG" fetchpriority="high"></div>
@@ -284,7 +284,10 @@
         frames[index].classList.remove('is-on');
         index = next;
         frames[index].classList.add('is-on');
-        stage.dataset.tone = frames[index].dataset.tone;
+        const f = frames[index].dataset;
+        stage.dataset.tone = f.tone;
+        stage.style.setProperty('--ink', f.ink || '#fff');
+        stage.style.setProperty('--ink-blend', f.blend || 'normal');
       };
       const sync = () => {
         clearInterval(timer);

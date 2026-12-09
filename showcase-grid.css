@@ -224,3 +224,19 @@
 /* Real material photos: lighter veil, and the wordmark prints into light surfaces. */
 .hero-stage[data-tone="photo"] .hero-frames::after { opacity: .7; }
 .hero-stage[data-tone="light"] .hero-wordmark { mix-blend-mode: multiply; opacity: .9; }
+
+/* Wordmark ink follows each photo: a colour picked against that photo's palette. */
+.hero-stage { --ink: #fff; --ink-blend: normal; }
+.hero-label { color: var(--ink); }
+.hero-wordmark,
+.hero-stage[data-tone="light"] .hero-wordmark {
+  aspect-ratio: 1991 / 205;
+  background: var(--ink);
+  -webkit-mask: url("assets/freitag-wordmark.png") center / 100% 100% no-repeat;
+  mask: url("assets/freitag-wordmark.png") center / 100% 100% no-repeat;
+  mix-blend-mode: var(--ink-blend);
+  opacity: 1;
+}
+.hero-wordmark img,
+.hero-stage[data-tone="light"] .hero-wordmark img { opacity: 0; filter: none; }
+.hero-stage[data-tone="photo"] .hero-frames::after { opacity: .45; }
