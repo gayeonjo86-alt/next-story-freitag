@@ -363,3 +363,45 @@
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(render); }, { passive: true }); render();
 })();
+
+/* Brand Essence / Slogan: characters type in left to right as the block scrolls up. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const items = [...document.querySelectorAll('[data-type]')].map(el => {
+    const text = el.textContent;
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    const chars = [...text].map(ch => {
+      const s = document.createElement('span');
+      s.className = 'ty-c'; s.textContent = ch; s.setAttribute('aria-hidden', 'true');
+      el.appendChild(s); return s;
+    });
+    const caret = document.createElement('span');
+    caret.className = 'ty-caret'; caret.setAttribute('aria-hidden', 'true');
+    el.appendChild(caret);
+    const sub = !/-big/.test(el.className);
+    return { el, chars, caret, sub, shown: -1 };
+  });
+  const clamp = v => Math.min(1, Math.max(0, v));
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    const vh = innerHeight;
+    items.forEach(it => {
+      const top = it.el.getBoundingClientRect().top;
+      // Headline types from 90% to 55% of the viewport; the subline follows just after.
+      const p = it.sub ? clamp((vh * .82 - top) / (vh * .25)) : clamp((vh * .92 - top) / (vh * .35));
+      const n = Math.round(p * it.chars.length);
+      if (n === it.shown) return;
+      it.shown = n;
+      it.chars.forEach((c, i) => c.classList.toggle('on', i < n));
+      it.chars[Math.min(n, it.chars.length) - 1]?.after(it.caret);
+      if (n === 0) it.el.insertBefore(it.caret, it.chars[0]);
+      it.el.classList.toggle('is-typing', n > 0 && n < it.chars.length);
+    });
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  tick();
+})();

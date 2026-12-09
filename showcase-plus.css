@@ -1373,3 +1373,12 @@ button.gx-tile { cursor: zoom-in; }
 .px-js .hs-arrows span { background: linear-gradient(#1a1a1a, #1a1a1a) top / 100% calc(var(--d, 0) * 100%) no-repeat; }
 .px-js .hs-arrows span::after { opacity: clamp(0, (var(--d, 0) - .9) * 10, 1); translate: 0 calc((1 - var(--d, 0)) * -12px); }
 @media (prefers-reduced-motion: reduce) { .px-js .hs-arrows span { --d: 1 !important; } }
+
+/* Brand Essence / Slogan: text types in left to right with scroll */
+.px-js [data-type] .ty-c { visibility: hidden; }
+.px-js [data-type] .ty-c.on { visibility: visible; }
+.px-js [data-type] { position: relative; }
+.px-js [data-type] .ty-caret { display: inline-block; width: .06em; height: .82em; margin-left: .04em; background: currentColor; vertical-align: -.06em; opacity: 0; }
+.px-js [data-type].is-typing .ty-caret { opacity: 1; animation: ty-blink .9s steps(1) infinite; }
+@keyframes ty-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .px-js [data-type] .ty-c { visibility: visible; } .px-js [data-type] .ty-caret { display: none; } }

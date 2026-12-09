@@ -174,7 +174,9 @@ function updateLayers(viewHeight) {
   for (const { layer, top, height } of frames) {
     const mode = layer.dataset.motion;
     const wide = mode === 'wide';
-    const appeared = interval(wide ? .72 : .82, wide ? .32 : .57, top / viewHeight);
+    // Brand Values text arrives early so all of it shows before the section ends.
+    const quick = mode === 'text' && layer.closest('#values');
+    const appeared = quick ? interval(1.08, .9, top / viewHeight) : interval(wide ? .72 : .82, wide ? .32 : .57, top / viewHeight);
     const entering = 1 - appeared;
     const side = Number.parseInt(layer.style.getPropertyValue('--x'), 10) > 860 ? 1 : -1;
     const drift = clamp((top + Math.min(height, viewHeight) * .5 - viewHeight * .5) / viewHeight, -1, 1);
