@@ -323,3 +323,10 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .2 });
   els.forEach((el) => io.observe(el));
 })();
+
+// Colour system v3 + goods flat-lay entrances.
+(() => {
+  const els = document.querySelectorAll('[data-cs2], [data-gd]');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .15 });
+  els.forEach((el) => io.observe(el));
+})();
