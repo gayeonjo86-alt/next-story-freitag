@@ -32,7 +32,7 @@ const imacMockup = $('[data-imac]');
 const imacScreenTemplate = $('#imac-screen');
 const photoPrint = $('[data-photo-print]');
 const storyMockup = $('[data-booth-story]');
-const storyVideo = $('video', storyMockup);
+const storyVideo = storyMockup && $('video', storyMockup);
 let imacInView = false;
 let photoInView = false;
 let storyInView = false;
@@ -76,6 +76,7 @@ function setStoryPlayback(video, playing) {
 }
 
 function syncStoryPlayback() {
+  if (!storyVideo) return;
   const motionAllowed = !reducedMotion.matches;
   const playDialog = motionAllowed && imageDialog.open && zoomTrigger === storyMockup;
   setStoryPlayback(storyVideo, motionAllowed && storyInView && !imageDialog.open);
@@ -107,11 +108,13 @@ new IntersectionObserver(([entry]) => {
   }
 }, { threshold: .2 }).observe(photoPrint);
 
-showPlayingStory(storyVideo);
-new IntersectionObserver(([entry]) => {
-  storyInView = entry.isIntersecting;
-  syncStoryPlayback();
-}).observe(storyMockup);
+if (storyVideo) {
+  showPlayingStory(storyVideo);
+  new IntersectionObserver(([entry]) => {
+    storyInView = entry.isIntersecting;
+    syncStoryPlayback();
+  }).observe(storyMockup);
+}
 reducedMotion.addEventListener('change', syncStoryPlayback);
 
 $$('[data-zoom]').forEach((button) => {
