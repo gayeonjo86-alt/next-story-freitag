@@ -123,7 +123,7 @@
 .imac-display .imac-home { aspect-ratio: var(--screen-width) / var(--screen-height); }
 
 /* --- Section fixes ---------------------------------------------------------- */
-#campaign .campaign-title { text-align: left; }
+#campaign .campaign-title { text-align: center; }
 
 @media (max-width: 760px) {
   #campaign .composition { --u: calc((100vw - 2.5rem) / 800); }
