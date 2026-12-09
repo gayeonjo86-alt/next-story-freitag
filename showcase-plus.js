@@ -297,3 +297,22 @@
   const req = () => { if (!raf) raf = requestAnimationFrame(render); };
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); render();
 })();
+
+// Instagram feed: phone swings in from the right, headline wipes in line by line.
+(() => {
+  const row = document.querySelector('[data-ig-feed]');
+  if (!row || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const ease = (t) => 1 - (1 - t) ** 3;
+  let raf = 0;
+  const render = () => {
+    raf = 0;
+    const r = row.getBoundingClientRect(); const vh = innerHeight;
+    const p = clamp((vh * 1.0 - r.top) / (vh * .8));
+    row.style.setProperty('--tp', ease(clamp(p * 1.3)).toFixed(4));
+    row.style.setProperty('--t1', ease(clamp(p * 1.8 - .45)).toFixed(4));
+    row.style.setProperty('--t2', ease(clamp(p * 1.8 - .75)).toFixed(4));
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(render); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); render();
+})();

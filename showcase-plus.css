@@ -1190,3 +1190,12 @@ button.gx-tile { cursor: zoom-in; }
 .poster-backdrop .pw-fill { position: absolute; overflow: hidden; clip-path: inset(calc((1 - var(--fill, 0)) * 100%) 0 0 0); pointer-events: none; }
 .poster-backdrop .pw-fill img { width: 100%; height: 100%; display: block; object-fit: cover; translate: 0 calc((1 - var(--fill, 0)) * 35%); }
 @media (prefers-reduced-motion: reduce) { .poster-backdrop .pw-fill { --fill: 1; } }
+
+/* Instagram feed: headline left in black, phone right; both move with scroll */
+.ig-feed .gx-note { order: -1; }
+.ig-feed .gx-note .font-anton { color: #0a0a0a; }
+.ig-feed .igf-line { display: block; overflow: hidden; }
+.ig-feed .igf-line { clip-path: inset(0 calc((1 - var(--t1, 1)) * 100%) 0 0); translate: calc((1 - var(--t1, 1)) * -12%) 0; }
+.ig-feed .igf-line + .igf-line { clip-path: inset(0 calc((1 - var(--t2, 1)) * 100%) 0 0); translate: calc((1 - var(--t2, 1)) * -12%) 0; }
+.ig-feed > figure .gx-tile > img { translate: calc((1 - var(--tp, 1)) * 30%) calc((1 - var(--tp, 1)) * 18%); rotate: calc((1 - var(--tp, 1)) * 8deg); opacity: calc(.2 + var(--tp, 1) * .8); }
+@media (max-width: 760px) { .ig-feed .gx-note { order: 0; } }
