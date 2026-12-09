@@ -4,30 +4,62 @@ on:
   workflow_dispatch:
     inputs:
       names:
-        description: "Space-separated image names (empty = all img*.webp)"
-        required: false
-        default: ""
+        description: "Space-separated image names"
+        required: true
 
 permissions:
   contents: write
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.split.outputs.groups }}
+    steps:
+      - id: split
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          names = "${{ github.event.inputs.names }}".split()
+          groups = [" ".join(names[i::6]) for i in range(6) if names[i::6]]
+          print("groups=" + json.dumps(groups))
+          PY
+
   upscale:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      matrix:
+        names: ${{ fromJson(needs.plan.outputs.groups) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install tools
-        run: pip install -q "opencv-contrib-python-headless==4.10.0.84" "numpy<2" pillow
-      - name: Download EDSR x2 model
-        run: curl -fsSL -o EDSR_x2.pb https://raw.githubusercontent.com/Saafke/EDSR_Tensorflow/master/models/EDSR_x2.pb
-      - name: Rebuild images
-        run: python scripts/hq-assets.py ${{ github.event.inputs.names }}
-      - name: Commit
-        run: |
+      - run: pip install -q "opencv-contrib-python-headless==4.10.0.84" "numpy<2" pillow
+      - run: curl -fsSL -o EDSR_x2.pb https://raw.githubusercontent.com/Saafke/EDSR_Tensorflow/master/models/EDSR_x2.pb
+      - run: python scripts/hq-assets.py ${{ matrix.names }}
+      - id: art
+        run: echo "name=hq-$(echo '${{ matrix.names }}' | md5sum | cut -c1-8)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.art.outputs.name }}
+          path: assets/img*.webp
+
+  commit:
+    needs: upscale
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: hq
+      - run: |
+          for f in hq/*/*.webp; do
+            n=$(basename "$f")
+            if ! cmp -s "$f" "assets/$n" && [ $(stat -c%s "$f") -gt $(git cat-file -s HEAD:assets/$n 2>/dev/null || echo 0) ]; then cp "$f" "assets/$n"; fi
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets

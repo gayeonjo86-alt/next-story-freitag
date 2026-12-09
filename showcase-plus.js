@@ -256,3 +256,27 @@
     });
   }, 2600);
 })();
+
+// Instagram story reel: each card auto-advances its slides like a story video.
+(() => {
+  const reel = document.querySelector('[data-ig-reel]');
+  if (!reel) return;
+  const DUR = 3200;
+  const cards = [...reel.querySelectorAll('.ig-story')].map((card, k) => ({
+    card, i: -1, slides: [...card.querySelectorAll('.ig-slide')], bars: [...card.querySelectorAll('.ig-bars i')], t: 0, off: k * 700,
+  }));
+  const show = (c) => {
+    c.i = (c.i + 1) % c.slides.length;
+    c.slides.forEach((s, k) => s.classList.toggle('is-on', k === c.i));
+    c.bars.forEach((b, k) => { b.classList.toggle('is-done', k < c.i); b.classList.remove('is-on'); });
+    void c.bars[c.i].offsetWidth; c.bars[c.i].classList.add('is-on');
+    c.slides[c.i].querySelector('img').style.animation = 'none'; void c.slides[c.i].offsetWidth; c.slides[c.i].querySelector('img').style.animation = '';
+    c.card.classList.remove('is-tick'); void c.card.offsetWidth; if (c.i === 0) c.card.classList.add('is-tick');
+  };
+  cards.forEach(show);
+  let timer = null;
+  const start = () => { if (timer) return; cards.forEach((c) => { c.t = setTimeout(function step() { show(c); c.t = setTimeout(step, DUR); }, DUR + c.off); }); timer = 1; };
+  const stop = () => { cards.forEach((c) => clearTimeout(c.t)); timer = null; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.2 }).observe(reel);
+})();
