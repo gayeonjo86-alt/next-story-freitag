@@ -1326,3 +1326,18 @@ button.gx-tile { cursor: zoom-in; }
 .ft-who { margin: 0; font-size: max(1rem, calc(30 * var(--u))); line-height: 1; color: #9a9a9a; white-space: nowrap; letter-spacing: .01em; }
 .ft-top { margin-bottom: calc(360 * var(--u)); }
 @media (max-width: 760px) { .ft-brand { align-items: flex-start; } .ft-top { margin-bottom: 4rem; } }
+
+/* Web: iMac on a desk with keyboard and mouse */
+.desk-wall { background: radial-gradient(120% 90% at 30% 10%, #f1efeb 0%, #e2dfda 55%, #cfcbc5 100%); }
+.desk-top { background: linear-gradient(180deg, #57534f 0, #3a3734 3%, #2a2826 30%, #1d1c1b 100%); box-shadow: 0 -2px 0 #77726c inset; }
+.desk-top::before { content: ""; position: absolute; left: 34%; right: 28%; top: 0; height: 40%; background: radial-gradient(50% 100% at 50% 0, rgba(255,255,255,.12), transparent 70%); }
+.desk-top::after { content: ""; position: absolute; left: 32%; right: 32%; top: -2%; height: 8%; background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.55), transparent 75%); }
+.desk-kb, .desk-mouse { perspective: calc(900 * var(--u)); }
+.kb-body { position: absolute; inset: 0; transform: rotateX(62deg); transform-origin: 50% 100%; border-radius: calc(14 * var(--u)); background: linear-gradient(180deg, #f7f7f6, #d9d8d6); box-shadow: 0 calc(30 * var(--u)) calc(40 * var(--u)) rgba(0,0,0,.55), inset 0 -3px 0 #bdbcb9; }
+.kb-keys { position: absolute; inset: 7% 3.2% 8%; border-radius: 4px; background:
+  repeating-linear-gradient(90deg, transparent 0 calc(100% / 15 - 3px), #c9c8c5 calc(100% / 15 - 3px) calc(100% / 15)),
+  repeating-linear-gradient(180deg, transparent 0 calc(100% / 6 - 4px), #c9c8c5 calc(100% / 6 - 4px) calc(100% / 6)),
+  #fbfbfa; }
+.ms-body { position: absolute; inset: 0; transform: rotateX(48deg); transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%; background: radial-gradient(70% 60% at 45% 30%, #ffffff, #e7e6e3 70%, #cfcecb); box-shadow: 0 calc(26 * var(--u)) calc(30 * var(--u)) rgba(0,0,0,.55); }
+.desk-top::after { left: 36%; right: 36%; top: -1%; height: 7%; background: radial-gradient(50% 50% at 50% 30%, rgba(0,0,0,.7), transparent 80%); }
+.desk-wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: linear-gradient(180deg, transparent, rgba(0,0,0,.08)); }
