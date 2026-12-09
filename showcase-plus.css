@@ -1320,3 +1320,9 @@ button.gx-tile { cursor: zoom-in; }
   .ft-who { white-space: normal; }
   .ft-credit, .ft-end { grid-column: 1 / -1; margin-bottom: 2rem; text-align: left; }
 }
+/* footer v2 */
+.ft-title small { display: block; margin-top: calc(10 * var(--u)); font-size: max(1rem, calc(34 * var(--u))); line-height: 1.2; color: #9a9a9a; font-weight: 400; }
+.ft-brand { display: flex; flex-direction: column; align-items: flex-end; gap: calc(14 * var(--u)); }
+.ft-who { margin: 0; font-size: max(1rem, calc(30 * var(--u))); line-height: 1; color: #9a9a9a; white-space: nowrap; letter-spacing: .01em; }
+.ft-top { margin-bottom: calc(360 * var(--u)); }
+@media (max-width: 760px) { .ft-brand { align-items: flex-start; } .ft-top { margin-bottom: 4rem; } }
