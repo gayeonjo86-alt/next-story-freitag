@@ -869,4 +869,5 @@ button.gx-tile { cursor: zoom-in; }
   .gx-2 { grid-template-columns: 1fr; }
   .gx-right > .gx { grid-column: 1; }
   .gx-note { padding-bottom: 0; }
+  .gx-words { white-space: normal; }
 }
