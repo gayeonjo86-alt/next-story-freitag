@@ -25,5 +25,7 @@ assets/hero/photo-01~10.webp — Unsplash 사진 ID 순서대로:
 1575722290270-626b0208df99
 
 ## 배포 (GitHub Pages)
+주소: https://gayeonjo86-alt.github.io/next-story-freitag/
+
 `main`에 push하면 `.github/workflows/pages.yml`이 실행돼요.
 저장소에 없는 이미지·폰트는 `scripts/fetch-assets.sh`가 받아서 저장소에 커밋하고, 사이트를 Pages로 배포해요.
