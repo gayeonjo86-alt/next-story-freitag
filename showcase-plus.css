@@ -1358,3 +1358,6 @@ button.gx-tile { cursor: zoom-in; }
 /* App: faint FROM TRUCK TO BAG backdrop words */
 .app-bgword { margin: 0; font-size: calc(260 * var(--u)); line-height: .85; color: #f4f4f4; white-space: nowrap; pointer-events: none; z-index: 0; letter-spacing: .01em; }
 #digital .device-spread { z-index: 1; }
+.gd-stack { display: grid; gap: calc(16 * var(--u)); margin-top: calc(16 * var(--u)); }
+.gd-wide { margin: 0; aspect-ratio: 1672 / 941; overflow: hidden; }
+.gd-wide img { display: block; width: 100%; height: 100%; object-fit: cover; }
