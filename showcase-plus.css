@@ -1284,7 +1284,6 @@ button.gx-tile { cursor: zoom-in; }
 .gd-tagline { font-family: var(--font-body); font-size: max(.55rem, calc(12 * var(--u))); line-height: 1.35; text-align: right; color: #ddd; }
 .gd-feed { flex: 1; overflow: hidden; position: relative; }
 .gd-track { animation: gd-scroll 22s linear infinite; }
-.gd-app:hover .gd-track { animation-play-state: paused; }
 @keyframes gd-scroll { to { transform: translateY(-50%); } }
 .gd-card { padding: 7% 8% 8%; border-bottom: 1px solid #2a2a2a; font-family: var(--font-body); font-size: max(.6rem, calc(14 * var(--u))); color: #fff; }
 .gd-card img { display: block; width: 78%; height: calc(220 * var(--u)); object-fit: contain; margin: 6% auto; }
@@ -1382,3 +1381,9 @@ button.gx-tile { cursor: zoom-in; }
 .px-js [data-type].is-typing .ty-caret { opacity: 1; animation: ty-blink .9s steps(1) infinite; }
 @keyframes ty-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .px-js [data-type] .ty-c { visibility: visible; } .px-js [data-type] .ty-caret { display: none; } }
+
+/* Goods: the app feed loops nonstop; the two photos below draw in top to bottom */
+.gd-track { will-change: transform; }
+.px-js .gd-wide img { clip-path: inset(0 0 100% 0); scale: 1.08; transform-origin: top; transition: clip-path 1.4s cubic-bezier(.65,0,.25,1), scale 1.8s cubic-bezier(.2,.8,.2,1); }
+.px-js .gd-wide.is-in img { clip-path: inset(0 0 0 0); scale: 1; }
+@media (prefers-reduced-motion: reduce) { .px-js .gd-wide img { clip-path: none; scale: 1; transition: none; } }
