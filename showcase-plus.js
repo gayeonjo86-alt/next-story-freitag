@@ -239,3 +239,20 @@
 
   onScroll();
 })();
+
+// Typeface glyph cycle: outline draws, points appear, next glyph.
+(() => {
+  const boxes = [...document.querySelectorAll('[data-tf-cycle]')];
+  if (!boxes.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const vis = new Set();
+  const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))), { threshold: 0.2 });
+  boxes.forEach((b) => io.observe(b));
+  setInterval(() => {
+    vis.forEach((box) => {
+      const gs = [...box.querySelectorAll('.tf-g')];
+      const i = gs.findIndex((g) => g.classList.contains('is-on'));
+      gs[i].classList.remove('is-on');
+      gs[(i + 1) % gs.length].classList.add('is-on');
+    });
+  }, 2600);
+})();

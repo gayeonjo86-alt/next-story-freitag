@@ -1079,3 +1079,40 @@ button.gx-tile { cursor: zoom-in; }
 @media (prefers-reduced-motion: reduce) {
   .px-band, .px-band-spec, .px-glyph-line, .px-glyph-pts circle { transition: none !important; }
 }
+
+/* --- Typeface v2: HuskyFox-style split rows, full bleed ---------------------- */
+.px-type { padding-left: 0; padding-right: 0; padding-bottom: 0; }
+.px-type .px-label { padding: 0 var(--px-m); }
+.tf-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.tf-row > * { aspect-ratio: 960 / 1061; }
+.tf-spec { display: flex; flex-direction: column; padding: calc(77 * var(--u)) calc(67 * var(--u)) calc(80 * var(--u)); color: #111; }
+.tf-spec.is-grey { background: #f4f4f4; }
+.tf-meta { display: flex; justify-content: space-between; margin: 0; font-family: var(--font-body); font-size: max(.7rem, calc(24 * var(--u))); color: #333; }
+.tf-name { margin: calc(44 * var(--u)) 0 0; font-size: max(1.6rem, calc(84 * var(--u))); line-height: 1.1; }
+.tf-name.font-specimen-kr { font-weight: 600; letter-spacing: -.02em; }
+.tf-lines { margin: calc(18 * var(--u)) 0 0; font-size: max(1.3rem, calc(74 * var(--u))); line-height: 1.32; letter-spacing: .005em; }
+.tf-lines.font-anton { font-size: max(1.3rem, calc(78 * var(--u))); line-height: 1.26; }
+.tf-lines.font-specimen-kr { font-weight: 400; letter-spacing: -.01em; font-size: max(1.2rem, calc(70 * var(--u))); }
+.tf-weights { margin: auto 0 0; font-family: var(--font-body); font-size: max(.72rem, calc(26 * var(--u))); color: #111; }
+.tf-weights.font-specimen-kr { font-family: Pretendard, sans-serif; }
+.tf-weights span:first-child { color: #777; }
+.tf-glyph { position: relative; overflow: hidden; }
+.tf-glyph.is-white { background: white; }
+.tf-glyph.is-black { background: #000; }
+.tf-g { position: absolute; left: 50%; top: 50%; width: 82%; height: 64%; translate: -50% -50%; overflow: visible; opacity: 0; transition: opacity .5s; }
+.tf-g.is-on { opacity: 1; }
+.tf-g path { fill: none; stroke: #1a1a1a; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.tf-g circle { fill: white; stroke: #1a1a1a; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; }
+.is-black .tf-g path { stroke: white; }
+.is-black .tf-g circle { fill: #000; stroke: white; }
+.tf-g.is-on path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1); }
+.tf-g.is-on circle { opacity: 1; transition: opacity .25s; transition-delay: calc(.5s + var(--i) * 30ms); }
+@media (max-width: 760px) {
+  .tf-row { grid-template-columns: 1fr; }
+  .tf-row > * { aspect-ratio: auto; }
+  .tf-glyph { aspect-ratio: 1 !important; }
+  .tf-row:nth-of-type(2) .tf-glyph { order: 0; }
+  .tf-spec { padding: 1.6rem 1.4rem 1.8rem; }
+  .tf-weights { margin-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tf-g path { stroke-dashoffset: 0; } .tf-g circle { opacity: 1; } }
