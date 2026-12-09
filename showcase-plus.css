@@ -777,3 +777,15 @@
   .px-js .px-divider:not(.is-in) .px-divider-line { scale: 1; }
   .px-sym-stage[data-mode="motion"].is-in :is(.nsym-outline, .nsym-body, .nsym-lanes path) { animation: none; }
 }
+
+/* No decorative rules: keep only the campaign-flow line and the map axes. */
+.px-sub, .px-card, .px-fact, .px-chain li, .px-chain li:last-child,
+.px-kw, .px-kw:last-child, .px-table th, .px-table td, .px-table thead th,
+.px-table tr.is-next th, .px-table tr.is-next td,
+.px-steps li, .px-target li, .px-direction div, .px-meaning li, .px-kv-rules li,
+.px-sym-tabs { border: 0; }
+.px-sub { padding-top: 0; }
+.px-chain li { padding-top: 0; }
+.px-chain li:not(:last-child)::after { top: 0; bottom: auto; }
+.px-var.is-white { outline: 0; background: #f4f4f4; }
+.px-card:hover h4 { color: var(--blue); }

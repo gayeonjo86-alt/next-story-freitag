@@ -83,15 +83,19 @@
 
   // Chapter index built from the chapter covers.
   const nav = document.querySelector('.px-index');
-  const covers = [...document.querySelectorAll('.px-divider[data-chapter]')];
+  const chapters = [['overview', 'OVERVIEW'], ['values', 'BRAND LANGUAGE'], ['campaign', 'CAMPAIGN & CONCEPT'], ['logo', 'LOGO & SYMBOL'], ['color', 'VISUAL GUIDE'], ['keyvisual', 'KEY VISUAL'], ['poster', 'CONTENTS & MOCKUP']];
+  const covers = chapters.map(([id, title], i) => {
+    const el = document.getElementById(id);
+    return el && Object.assign(el, { pxNum: String(i + 1).padStart(2, '0'), pxTitle: title });
+  }).filter(Boolean);
   const hero = document.getElementById('top');
   const closing = document.getElementById('closing');
   const links = covers.map((cover) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = `#${cover.id}`;
-    a.innerHTML = `<span class="px-index-name"></span><span>${cover.dataset.chapter}</span>`;
-    a.querySelector('.px-index-name').textContent = cover.dataset.chapterTitle;
+    a.innerHTML = `<span class="px-index-name"></span><span>${cover.pxNum}</span>`;
+    a.querySelector('.px-index-name').textContent = cover.pxTitle;
     li.append(a);
     nav.querySelector('ol').append(li);
     return a;
