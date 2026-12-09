@@ -364,10 +364,10 @@
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(render); }, { passive: true }); render();
 })();
 
-/* Brand Essence / Slogan: characters type in left to right as the block scrolls up. */
+/* Brand Essence / Slogan: once the block comes into view, its text types itself in left to right. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const items = [...document.querySelectorAll('[data-type]')].map(el => {
+  const split = el => {
     const text = el.textContent;
     el.setAttribute('aria-label', text);
     el.textContent = '';
@@ -378,30 +378,36 @@
     });
     const caret = document.createElement('span');
     caret.className = 'ty-caret'; caret.setAttribute('aria-hidden', 'true');
-    el.appendChild(caret);
-    const sub = !/-big/.test(el.className);
-    return { el, chars, caret, sub, shown: -1 };
-  });
-  const clamp = v => Math.min(1, Math.max(0, v));
-  let raf = 0;
-  const tick = () => {
-    raf = 0;
-    const vh = innerHeight;
-    items.forEach(it => {
-      const top = it.el.getBoundingClientRect().top;
-      // Headline types from 90% to 55% of the viewport; the subline follows just after.
-      const p = it.sub ? clamp((vh * .82 - top) / (vh * .25)) : clamp((vh * .92 - top) / (vh * .35));
-      const n = Math.round(p * it.chars.length);
-      if (n === it.shown) return;
-      it.shown = n;
-      it.chars.forEach((c, i) => c.classList.toggle('on', i < n));
-      it.chars[Math.min(n, it.chars.length) - 1]?.after(it.caret);
-      if (n === 0) it.el.insertBefore(it.caret, it.chars[0]);
-      it.el.classList.toggle('is-typing', n > 0 && n < it.chars.length);
-    });
+    el.prepend(caret);
+    return { el, chars, caret };
   };
-  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', req);
-  tick();
+  const reset = it => { it.chars.forEach(c => c.classList.remove('on')); it.el.prepend(it.caret); it.el.classList.remove('is-typing'); };
+  const type = (it, step, done) => {
+    let n = 0;
+    it.el.classList.add('is-typing');
+    const next = () => {
+      if (n >= it.chars.length) { it.el.classList.remove('is-typing'); it.timer = 0; done && done(); return; }
+      it.chars[n].classList.add('on'); it.chars[n].after(it.caret); n++;
+      it.timer = setTimeout(next, step);
+    };
+    it.timer = setTimeout(next, 260);
+  };
+  document.querySelectorAll('.hs-essence, .hs-slogan').forEach(block => {
+    const big = block.querySelector('[data-type][class*="-big"]');
+    const sub = block.querySelector('[data-type]:not([class*="-big"])');
+    if (!big) return;
+    const a = split(big), b = sub && split(sub);
+    const stop = () => [a, b].forEach(it => { if (it) { clearTimeout(it.timer); it.timer = 0; reset(it); } });
+    let played = false;
+    // Plays once per visit: it does not loop, but after the block fully leaves the screen
+    // (scrolling past it or back up) it plays again the next time it comes into view.
+    new IntersectionObserver(([e]) => {
+      if (e.intersectionRatio >= .45 && !played) {
+        played = true;
+        type(a, 95, () => b && type(b, 55));
+      } else if (!e.isIntersecting) {
+        played = false; stop();
+      }
+    }, { threshold: [0, .45] }).observe(block);
+  });
 })();
