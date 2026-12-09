@@ -1352,3 +1352,5 @@ button.gx-tile { cursor: zoom-in; }
 .sd.is-playing .sd-track { animation-play-state: running; }
 @keyframes sd-scroll { 0%, 8% { transform: translateY(0); } 26%, 32% { transform: translateY(-674px); } 90%, 100% { transform: translateY(-3051px); } }
 @media (prefers-reduced-motion: reduce) { .sd-track { animation: none; } }
+.gd-pair.is-photos { margin-top: calc(16 * var(--u)); }
+.gd-pair.is-photos .gd-photo { aspect-ratio: 1182 / 1330; }
