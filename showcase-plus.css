@@ -1341,3 +1341,14 @@ button.gx-tile { cursor: zoom-in; }
 .ms-body { position: absolute; inset: 0; transform: rotateX(48deg); transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%; background: radial-gradient(70% 60% at 45% 30%, #ffffff, #e7e6e3 70%, #cfcecb); box-shadow: 0 calc(26 * var(--u)) calc(30 * var(--u)) rgba(0,0,0,.55); }
 .desk-top::after { left: 36%; right: 36%; top: -1%; height: 7%; background: radial-gradient(50% 50% at 50% 30%, rgba(0,0,0,.7), transparent 80%); }
 .desk-wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: linear-gradient(180deg, transparent, rgba(0,0,0,.08)); }
+
+/* Web: Studio Display mockup playing the site */
+.sd .sd-base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sd-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; transform-origin: 0 0; transform: scale(var(--sd-s, 1)); pointer-events: none; }
+.sd-screen { position: absolute; left: 0; top: 0; width: 1000px; height: 625px; overflow: hidden; background: #fff; transform-origin: 0 0;
+  transform: matrix3d(0.42834097,-0.02401433,0,-0.00009456, 0,0.5056,0,0, 0,0,1,0, 277,321,0,1); }
+.sd-track img { display: block; width: 100%; height: auto; }
+.sd-track { animation: sd-scroll 26s ease-in-out infinite; animation-play-state: paused; }
+.sd.is-playing .sd-track { animation-play-state: running; }
+@keyframes sd-scroll { 0%, 8% { transform: translateY(0); } 30%, 36% { transform: translateY(-861px); } 92%, 100% { transform: translateY(-3238px); } }
+@media (prefers-reduced-motion: reduce) { .sd-track { animation: none; } }

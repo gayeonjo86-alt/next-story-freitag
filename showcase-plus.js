@@ -330,3 +330,12 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .15 });
   els.forEach((el) => io.observe(el));
 })();
+
+// Web: scale the Studio Display stage and play the site scroll while visible.
+(() => {
+  const sd = document.querySelector('.sd'); const stage = sd && sd.querySelector('[data-sd]');
+  if (!stage) return;
+  const fit = () => stage.style.setProperty('--sd-s', sd.clientWidth / 1080);
+  new ResizeObserver(fit).observe(sd); fit();
+  new IntersectionObserver(([e]) => sd.classList.toggle('is-playing', e.isIntersecting), { threshold: .2 }).observe(sd);
+})();

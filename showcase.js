@@ -90,7 +90,7 @@ function syncStoryPlayback() {
   if (dialogStoryVideo) setStoryPlayback(dialogStoryVideo, playDialog);
 }
 
-new IntersectionObserver(([entry]) => {
+if (imacMockup) new IntersectionObserver(([entry]) => {
   imacInView = entry.isIntersecting;
   syncImacPlayback();
 }, { threshold: .15 }).observe(imacMockup);
