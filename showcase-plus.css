@@ -1185,3 +1185,8 @@ button.gx-tile { cursor: zoom-in; }
 /* Moodboard: photos swoop in from both sides */
 #mood { overflow-x: clip; }
 #mood [data-motion="swoop"] { transition: transform .9s cubic-bezier(.16, .8, .24, 1), opacity .9s ease-out; }
+
+/* Poster: each frame fills with its poster as you scroll */
+.poster-backdrop .pw-fill { position: absolute; overflow: hidden; clip-path: inset(calc((1 - var(--fill, 0)) * 100%) 0 0 0); pointer-events: none; }
+.poster-backdrop .pw-fill img { width: 100%; height: 100%; display: block; object-fit: cover; translate: 0 calc((1 - var(--fill, 0)) * 35%); }
+@media (prefers-reduced-motion: reduce) { .poster-backdrop .pw-fill { --fill: 1; } }

@@ -276,3 +276,24 @@
   };
   new IntersectionObserver(([e]) => { clearTimeout(t); if (e.isIntersecting) { n = 0; t = setTimeout(tick, 900); } else { box.dataset.v = 0; } }, { threshold: 0.3 }).observe(box);
 })();
+
+// Poster: frames start empty and fill one after another while the wall scrolls by.
+(() => {
+  const wall = document.querySelector('[data-poster-fill]');
+  if (!wall) return;
+  const fills = [...wall.querySelectorAll('.pw-fill')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fills.forEach((f) => f.style.setProperty('--fill', 1)); return; }
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const ease = (t) => 1 - (1 - t) ** 3;
+  let raf = 0;
+  const render = () => {
+    raf = 0;
+    const r = wall.getBoundingClientRect(); const vh = innerHeight;
+    // 0 when the frames reach the bottom of the screen, 1 when they reach the upper third.
+    const frameTop = r.top + r.height * .27;
+    const p = clamp((vh * .95 - frameTop) / (vh * .75));
+    fills.forEach((f, i) => f.style.setProperty('--fill', ease(clamp(p * 1.8 - i * .4)).toFixed(4)));
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(render); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); render();
+})();
