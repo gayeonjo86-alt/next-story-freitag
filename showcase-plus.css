@@ -613,6 +613,9 @@
 .px-elements { row-gap: var(--px-g); }
 .px-el { margin: 0; }
 .px-el-art { aspect-ratio: 1; display: grid; place-items: center; background: #f4f4f4; overflow: hidden; }
+.px-el-art.is-photo { width: 100%; padding: 0; border: 0; background: #090909; cursor: zoom-in; }
+.px-el-art.is-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale .9s var(--px-ease); }
+.px-el:hover .is-photo img { scale: 1.06; }
 .px-el figcaption { margin-top: calc(20 * var(--u)); font-family: var(--font-body); font-size: max(.88rem, calc(18 * var(--u))); line-height: 1.6; color: #4a4a4a; }
 .px-el figcaption b { display: block; color: #1a1a1a; font-weight: 700; font-size: max(1rem, calc(22 * var(--u))); }
 .px-el-art.is-arrow svg { width: 50%; fill: var(--blue); transition: translate .6s var(--px-ease); }
@@ -1003,3 +1006,76 @@ button.gx-tile { cursor: zoom-in; }
 }
 .px-lane-n path { fill: var(--blue); }
 @media (max-width: 760px) { .px-lane { right: 10px; height: 160px; } }
+
+/* --- Color (HuskyFox-style gradient bands) ------------------------------------ */
+.px-color { padding-left: 0; padding-right: 0; }
+.px-color .px-label { padding: 0 var(--px-m); }
+.px-band {
+  position: relative;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 0 var(--px-m) calc(48 * var(--u));
+  font-family: var(--font-body);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.4s var(--px-ease);
+}
+.px-js .px-band:not(.is-in) { clip-path: inset(0 100% 0 0); }
+.px-band.is-main { height: max(22rem, calc(640 * var(--u))); background: linear-gradient(90deg, #0097fd 0%, #0a5fb0 45%, #040000 100%); color: white; }
+.px-band.is-sub { height: max(10rem, calc(260 * var(--u))); background: linear-gradient(90deg, #ffffff 0%, #cdcccc 45%, #817f7f 100%); color: #1a1a1a; transition-delay: .15s; }
+.px-band.is-sub .is-right { color: white; }
+.px-band-spec b { display: block; font-weight: 400; font-size: max(1.4rem, calc(44 * var(--u))); letter-spacing: .01em; margin-bottom: calc(14 * var(--u)); }
+.px-band-spec dl { margin: 0; display: grid; gap: calc(4 * var(--u)); font-size: max(.75rem, calc(16 * var(--u))); }
+.px-band-spec dl div { display: grid; grid-template-columns: max(2.6rem, calc(64 * var(--u))) auto; }
+.px-band-spec dt { opacity: .7; }
+.px-band-spec dd { margin: 0; font-variant-numeric: tabular-nums; }
+.px-band-spec.is-right { text-align: right; }
+.px-band-spec.is-right dl div { grid-template-columns: auto max(2.6rem, calc(64 * var(--u))); }
+.px-band-spec.is-right dt { order: 2; }
+.px-band-spec, .px-band-spec * { transition: opacity .8s .7s, translate .8s .7s var(--px-ease); }
+.px-js .px-band:not(.is-in) .px-band-spec { opacity: 0; translate: 0 12px; }
+
+/* --- Typeface (split specimen panels) ----------------------------------------- */
+.px-tf { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.px-tf + .px-tf { margin-top: calc(40 * var(--u)); }
+.px-tf-spec { padding: calc(56 * var(--u)) calc(64 * var(--u)) calc(60 * var(--u)); display: flex; flex-direction: column; min-height: max(28rem, calc(820 * var(--u))); color: #1a1a1a; }
+.px-tf-spec.is-grey { background: #efefef; }
+.px-tf-meta { display: flex; justify-content: space-between; margin: 0; font-family: var(--font-body); font-size: max(.8rem, calc(18 * var(--u))); color: #6b6b6b; }
+.px-tf-name { margin: auto 0 0; font-size: max(4rem, calc(200 * var(--u))); line-height: 1; }
+.px-tf-name.font-specimen-kr { font-weight: 600; font-size: max(2.6rem, calc(128 * var(--u))); letter-spacing: -.02em; }
+.px-tf-sample { margin: calc(36 * var(--u)) 0 0; font-size: max(1.2rem, calc(38 * var(--u))); line-height: 1.25; }
+.px-tf-sample.font-specimen-kr { font-weight: 500; font-size: max(1.05rem, calc(32 * var(--u))); line-height: 1.45; }
+.px-tf-set { margin: calc(36 * var(--u)) 0 0; font-size: max(.85rem, calc(22 * var(--u))); line-height: 1.7; color: #4a4a4a; letter-spacing: .02em; word-break: break-all; }
+.px-tf-set.font-specimen-kr { font-weight: 400; letter-spacing: .04em; }
+.px-tf-weights { display: flex; gap: calc(28 * var(--u)); margin: calc(44 * var(--u)) 0 0; padding-top: calc(20 * var(--u)); border-top: 1px solid #cfcfcf; font-family: var(--font-body); font-size: max(.85rem, calc(20 * var(--u))); }
+.px-tf-weights.font-specimen-kr { font-family: Pretendard, sans-serif; }
+.px-tf-glyph { display: grid; place-items: center; padding: calc(80 * var(--u)); }
+.px-tf-glyph.is-light { background: white; outline: 1px solid #e6e6e6; outline-offset: -1px; }
+.px-tf-glyph.is-dark { background: #090909; }
+.px-glyph-svg { width: 100%; height: max(22rem, calc(620 * var(--u))); overflow: visible; }
+.px-glyph-fill { fill: #f2f2f2; transition: fill 1s .2s; }
+.is-dark .px-glyph-fill { fill: #161616; }
+.px-glyph-line { fill: none; stroke: #1a1a1a; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.is-dark .px-glyph-line { stroke: white; }
+.px-glyph-pts circle { r: 18px; fill: white; stroke: var(--blue); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
+.is-dark .px-glyph-pts circle { fill: #090909; r: 14px; }
+.px-js .px-tf-glyph:not(.is-in) .px-glyph-line { stroke-dashoffset: 1; }
+.px-js .px-tf-glyph:not(.is-in) .px-glyph-pts circle { scale: 0; }
+.px-js .px-tf-glyph:not(.is-in) .px-glyph-fill { fill: transparent; }
+.px-tf-glyph.is-in .px-glyph-line { transition: stroke-dashoffset 2.2s var(--px-ease); }
+.px-tf-glyph.is-in .px-glyph-pts circle { transition: scale .5s var(--px-ease); transition-delay: calc(.9s + var(--i) * 40ms); }
+.px-tf-glyph:hover .px-glyph-fill { fill: var(--blue); }
+.px-tf-glyph:hover .px-glyph-line { stroke: var(--blue); }
+
+@media (max-width: 760px) {
+  .px-band { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 1.2rem; }
+  .px-band.is-main { height: 30rem; }
+  .px-band.is-sub { height: 18rem; }
+  .px-tf { grid-template-columns: 1fr; }
+  .px-tf.is-kr .px-tf-glyph { order: -1; }
+  .px-tf-spec { min-height: 0; padding: 1.6rem 1.4rem; }
+  .px-tf-name { margin-top: 2rem; }
+  .px-tf-glyph { padding: 2rem; }
+  .px-glyph-svg { height: 18rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-band, .px-band-spec, .px-glyph-line, .px-glyph-pts circle { transition: none !important; }
+}

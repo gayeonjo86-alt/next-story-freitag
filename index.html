@@ -8,7 +8,7 @@
   <title>Nextstory</title>
   <link rel="stylesheet" href="showcase.css?v=6">
   <link rel="stylesheet" href="showcase-grid.css?v=3">
-  <link rel="stylesheet" href="showcase-plus.css?v=10">
+  <link rel="stylesheet" href="showcase-plus.css?v=11">
   <script>if (/[?&]grid\b/.test(location.search)) document.documentElement.classList.add('show-grid');</script>
   <script src="showcase.js?v=5" defer></script>
 </head>
@@ -187,11 +187,6 @@
               <g transform="translate(512 120)"><circle r="16"/><text dy="6">3</text></g>
             </g>
           </svg>
-          <div class="px-sym-tabs" role="tablist" aria-label="심벌 보기 방식">
-            <button type="button" role="tab" data-mode="construction" aria-selected="false">Construction</button>
-            <button type="button" role="tab" data-mode="meaning" aria-selected="false">Meaning</button>
-            <button type="button" role="tab" data-mode="motion" aria-selected="true">Motion</button>
-          </div>
         </div>
         <div class="px-c8-12 px-sym-copy">
           <h3 class="px-title font-anton" data-px>THE N MOVES FORWARD</h3>
@@ -217,34 +212,52 @@
       <p class="px-note px-center">Lockup — 심벌이 NEXT의 N 자리를 대신합니다.</p>
     </section>
 
-    <section id="color" class="chapter " aria-label="Color Board">
-      <div class="composition" style="--extent:1084">
-        <h2 data-node-id="1726:66546" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:140; --y:120">Color Board</h2>
-        <p data-node-id="1726:66549" data-motion="text" class="layer font-futura sized layer-text" style="font-style:italic; line-height:1.3; --fs:22; color:#404040; --x:140; --y:285">White</p>
-        <p data-node-id="1726:66550" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#404040; --x:140; --y:322">#FFFFFF</p>
-        <div data-node-id="1726:66568" data-motion="swatch" class="layer layer-shape" style="background-color:#cdcccc; --x:0; --y:423; --w:1920; --h:34"></div>
-        <div data-node-id="1726:66569" data-motion="swatch" class="layer layer-shape" style="background-color:#817f7f; --x:0; --y:457; --w:1920; --h:34"></div>
-        <div data-node-id="1726:66570" data-motion="swatch" class="layer layer-shape" style="background-color:#514d4d; --x:0; --y:491; --w:1920; --h:34"></div>
-        <div data-node-id="1726:66571" data-motion="swatch" class="layer layer-shape" style="background-color:#353333; --x:0; --y:525; --w:1920; --h:34"></div>
-        <div data-node-id="1726:66572" data-motion="swatch" class="layer layer-shape" style="background-color:#040000; --x:0; --y:559; --w:1920; --h:154"></div>
-        <div data-node-id="1726:66573" data-motion="swatch" class="layer layer-shape" style="background-color:#0097fd; --x:0; --y:713; --w:1920; --h:371"></div>
-        <p data-node-id="1726:66574" data-motion="text" class="layer font-futura sized layer-text" style="font-style:italic; line-height:1.3; --fs:22; color:#c0c0c0; --x:140; --y:625">Black</p>
-        <p data-node-id="1726:66575" data-motion="text" class="layer font-futura sized layer-text" style="font-style:italic; line-height:1.3; --fs:22; color:#040000; --x:140; --y:982">Vivid Blue</p>
-        <p data-node-id="1726:66576" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#c0c0c0; --x:140; --y:659">#040000</p>
-        <p data-node-id="1726:66577" data-motion="text" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#040000; --x:140; --y:1016">#0097FD</p>
+    <section id="color" class="px px-color" aria-label="Color">
+      <h2 class="px-label">Color</h2>
+      <div class="px-band is-main" data-px-band>
+        <div class="px-band-spec">
+          <b class="font-anton">VIVID BLUE</b>
+          <dl><div><dt>RGB</dt><dd>0 / 151 / 253</dd></div><div><dt>HEX</dt><dd>#0097FD</dd></div><div><dt>CMYK</dt><dd>100 / 40 / 0 / 1</dd></div></dl>
+        </div>
+        <div class="px-band-spec is-right">
+          <b class="font-anton">BLACK</b>
+          <dl><div><dt>RGB</dt><dd>4 / 0 / 0</dd></div><div><dt>HEX</dt><dd>#040000</dd></div><div><dt>CMYK</dt><dd>0 / 100 / 100 / 98</dd></div></dl>
+        </div>
+      </div>
+      <div class="px-band is-sub" data-px-band>
+        <div class="px-band-spec">
+          <b class="font-anton">WHITE</b>
+          <dl><div><dt>RGB</dt><dd>255 / 255 / 255</dd></div><div><dt>HEX</dt><dd>#FFFFFF</dd></div></dl>
+        </div>
+        <div class="px-band-spec is-right">
+          <b class="font-anton">CONCRETE GRAY</b>
+          <dl><div><dt>RGB</dt><dd>129 / 127 / 127</dd></div><div><dt>HEX</dt><dd>#817F7F</dd></div></dl>
+        </div>
       </div>
     </section>
 
-    <!-- Typeface: specimen names c1 · samples c7 -->
-    <section id="type" class="chapter " aria-label="Typeface">
-      <div class="composition" style="--extent:1046">
-        <h2 data-node-id="1726:66547" data-motion="type" class="layer font-futura sized layer-text" style="line-height:1.3; --fs:22; color:#757575; --x:140; --y:120">Typeface</h2>
-        <p data-node-id="1726:66607" data-motion="type" class="layer font-futura sized layer-text" style="font-weight:500; line-height:1.3; --fs:30; color:#323232; --x:140; --y:236">KR.</p>
-        <p data-node-id="1726:66608" data-motion="type" class="layer font-specimen-kr sized layer-text" style="font-weight:500; line-height:1.3; --fs:40; color:#040000; --x:980; --y:386">가나다라마바사아자차카타파하</p>
-        <p data-node-id="1726:66609" data-motion="type" class="layer font-specimen-kr sized layer-text large-copy" style="font-weight:500; line-height:1.3; --fs:150; color:#040000; --x:140; --y:275">Pretendard</p>
-        <p data-node-id="1726:66610" data-motion="type" class="layer font-futura sized layer-text" style="font-weight:500; line-height:1.3; --fs:30; color:#323232; --x:140; --y:613">EN.</p>
-        <p data-node-id="1726:66611" data-motion="type" class="layer font-anton sized layer-text" style="line-height:1.3; --fs:40; color:#040000; --x:980; --y:780">Next Story</p>
-        <p data-node-id="1726:66612" data-motion="type" class="layer font-anton sized layer-text large-copy" style="line-height:1.3; --fs:150; color:#040000; --x:140; --y:662">Anton</p>
+    <!-- Typeface: split specimen panels (Latin / Korean) -->
+    <section id="type" class="px px-type" aria-label="Typeface">
+      <h2 class="px-label">Typeface</h2>
+      <div class="px-tf">
+        <div class="px-tf-spec is-grey" data-px>
+          <p class="px-tf-meta"><span>Latin</span><span>1 Style</span></p>
+          <p class="px-tf-name font-anton">Anton</p>
+          <p class="px-tf-sample font-anton">WHO'S NEXT? PASS IT ON.</p>
+          <p class="px-tf-set font-anton">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !?&amp;@#→</p>
+          <p class="px-tf-weights"><span>Regular</span></p>
+        </div>
+        <div class="px-tf-glyph is-light"><svg class="px-glyph-svg" viewBox="-82 -1920 1184 2080" aria-hidden="true"><g transform="scale(1 -1)"><path class="px-glyph-fill" d="M78 0V1760H440L602 917V1760H942V0H598L422 880V0Z"/><path class="px-glyph-line" d="M78 0V1760H440L602 917V1760H942V0H598L422 880V0Z" pathLength="1"/><g class="px-glyph-pts"><circle cx="78" cy="0" r="18" style="--i:0"/><circle cx="78" cy="1760" r="18" style="--i:1"/><circle cx="440" cy="1760" r="18" style="--i:2"/><circle cx="602" cy="917" r="18" style="--i:3"/><circle cx="602" cy="1760" r="18" style="--i:4"/><circle cx="942" cy="1760" r="18" style="--i:5"/><circle cx="942" cy="0" r="18" style="--i:6"/><circle cx="598" cy="0" r="18" style="--i:7"/><circle cx="422" cy="880" r="18" style="--i:8"/><circle cx="422" cy="0" r="18" style="--i:9"/></g></g></svg></div>
+      </div>
+      <div class="px-tf is-kr">
+        <div class="px-tf-glyph is-dark"><svg class="px-glyph-svg" viewBox="-74 -1780 1914 2052" aria-hidden="true"><g transform="scale(1 -1)"><path class="px-glyph-fill" d="M1700 584H66V434H1700ZM1516 20H464V316H272V-132H1516ZM1608 1460H978V1640H788V1460H150V1314H1608ZM882 1242C508 1242 292 1148 294 964C292 786 508 690 882 690C1254 690 1470 786 1470 964C1470 1148 1254 1242 882 1242ZM882 1106C1140 1106 1278 1054 1278 964C1278 874 1140 828 882 828C624 828 486 874 486 964C486 1054 624 1106 882 1106Z"/><path class="px-glyph-line" d="M1700 584H66V434H1700ZM1516 20H464V316H272V-132H1516ZM1608 1460H978V1640H788V1460H150V1314H1608ZM882 1242C508 1242 292 1148 294 964C292 786 508 690 882 690C1254 690 1470 786 1470 964C1470 1148 1254 1242 882 1242ZM882 1106C1140 1106 1278 1054 1278 964C1278 874 1140 828 882 828C624 828 486 874 486 964C486 1054 624 1106 882 1106Z" pathLength="1"/><g class="px-glyph-pts"><circle cx="1700" cy="584" r="18" style="--i:0"/><circle cx="66" cy="584" r="18" style="--i:1"/><circle cx="66" cy="434" r="18" style="--i:2"/><circle cx="1700" cy="434" r="18" style="--i:3"/><circle cx="1516" cy="20" r="18" style="--i:4"/><circle cx="464" cy="20" r="18" style="--i:5"/><circle cx="464" cy="316" r="18" style="--i:6"/><circle cx="272" cy="316" r="18" style="--i:7"/><circle cx="272" cy="-132" r="18" style="--i:8"/><circle cx="1516" cy="-132" r="18" style="--i:9"/><circle cx="1608" cy="1460" r="18" style="--i:10"/><circle cx="978" cy="1460" r="18" style="--i:11"/><circle cx="978" cy="1640" r="18" style="--i:12"/><circle cx="788" cy="1640" r="18" style="--i:13"/><circle cx="788" cy="1460" r="18" style="--i:14"/><circle cx="150" cy="1460" r="18" style="--i:15"/><circle cx="150" cy="1314" r="18" style="--i:16"/><circle cx="1608" cy="1314" r="18" style="--i:17"/><circle cx="882" cy="1242" r="18" style="--i:18"/><circle cx="294" cy="964" r="18" style="--i:19"/><circle cx="882" cy="690" r="18" style="--i:20"/><circle cx="1470" cy="964" r="18" style="--i:21"/><circle cx="882" cy="1242" r="18" style="--i:22"/><circle cx="882" cy="1106" r="18" style="--i:23"/><circle cx="1278" cy="964" r="18" style="--i:24"/><circle cx="882" cy="828" r="18" style="--i:25"/><circle cx="486" cy="964" r="18" style="--i:26"/><circle cx="882" cy="1106" r="18" style="--i:27"/></g></g></svg></div>
+        <div class="px-tf-spec is-grey" data-px>
+          <p class="px-tf-meta"><span>Korean</span><span>3 Styles</span></p>
+          <p class="px-tf-name font-specimen-kr">Pretendard</p>
+          <p class="px-tf-sample font-specimen-kr">흔적은 다음 이야기로 이어진다.<br>이 가방의 다음 주인은 누구일까?</p>
+          <p class="px-tf-set font-specimen-kr">가나다라마바사아자차카타파하<br>0123456789</p>
+          <p class="px-tf-weights font-specimen-kr"><span style="font-weight:400">Regular</span><span style="font-weight:500">Medium</span><span style="font-weight:600">SemiBold</span></p>
+        </div>
       </div>
     </section>
 
@@ -264,20 +277,20 @@
       <h2 class="px-label">Graphic Elements</h2>
       <div class="px-grid px-elements">
         <figure class="px-el px-c1-3" data-px>
-          <div class="px-el-art is-arrow" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 8 L82 50 L62 50 L62 92 L38 92 L38 50 L18 50 Z"/></svg></div>
-          <figcaption><b>Arrow</b>심벌의 화살표 머리를 떼어 방향 안내와 CTA에 씁니다.</figcaption>
+          <button type="button" data-zoom="" class="px-el-art is-photo" aria-label="N 오브제의 화살표 머리 확대"><img src="assets/el-arrow.webp" alt="N 오브제의 화살표 머리" loading="lazy" decoding="async"></button>
+          <figcaption><b>Arrow</b>심벌의 화살표 머리. 방향 안내와 CTA에 씁니다.</figcaption>
         </figure>
         <figure class="px-el px-c4-6" data-px>
-          <div class="px-el-art is-lane" aria-hidden="true"><i class="px-lane-row"><span></span><span></span><span></span><span></span><span></span></i></div>
-          <figcaption><b>Lane</b>심벌 속 차선을 반복해 구분선과 진행 표시로 씁니다.</figcaption>
+          <button type="button" data-zoom="" class="px-el-art is-photo" aria-label="키비주얼 포스터 속 N 심벌의 차선 확대"><img src="assets/el-lane.webp" alt="키비주얼 포스터 속 N 심벌의 차선" loading="lazy" decoding="async"></button>
+          <figcaption><b>Lane</b>심벌 속 차선. 구분선과 진행 표시에 씁니다.</figcaption>
         </figure>
         <figure class="px-el px-c7-9" data-px>
-          <div class="px-el-art is-label" aria-hidden="true"><span class="font-anton">NEXT STORY</span></div>
-          <figcaption><b>Label</b>가방 라벨처럼 검은 띠에 이름을 얹어 브랜드를 표시합니다.</figcaption>
+          <button type="button" data-zoom="" class="px-el-art is-photo" aria-label="NEXT STORY 행택 확대"><img src="assets/el-label.webp" alt="NEXT STORY 행택" loading="lazy" decoding="async"></button>
+          <figcaption><b>Tag</b>가방에 다는 행택. 캠페인 이름과 메시지를 담습니다.</figcaption>
         </figure>
         <figure class="px-el px-c10-12" data-px>
-          <div class="px-el-art is-number" aria-hidden="true"><span class="font-anton" data-roll>No. 001</span></div>
-          <figcaption><b>Story Number</b>가방마다 이야기 번호를 붙여 기록이 이어짐을 보여줍니다.</figcaption>
+          <button type="button" data-zoom="" class="px-el-art is-photo" aria-label="NEXT STORY 포토부스 스트립 확대"><img src="assets/el-number.webp" alt="NEXT STORY 포토부스 스트립" loading="lazy" decoding="async"></button>
+          <figcaption><b>Story Frame</b>기록 사진 하단에 NEXT STORY ↗ 표시를 남깁니다.</figcaption>
         </figure>
       </div>
     </section>
@@ -429,6 +442,6 @@
       reduce.addEventListener('change', sync);
     })();
   </script>
-  <script src="showcase-plus.js?v=5" defer></script>
+  <script src="showcase-plus.js?v=6" defer></script>
 </body>
 </html>

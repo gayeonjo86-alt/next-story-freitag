@@ -6,7 +6,7 @@
   root.classList.add('px-js');
 
   // Reveal: stagger siblings a little so rows read left to right.
-  const revealables = [...document.querySelectorAll('[data-px], .px-divider, .px-sym-stage, .px-lockup')];
+  const revealables = [...document.querySelectorAll('[data-px], .px-divider, .px-sym-stage, .px-lockup, .px-band, .px-tf-glyph')];
   revealables.forEach((el) => {
     const group = el.parentElement ? [...el.parentElement.children].filter((c) => c.hasAttribute('data-px')) : [];
     const i = group.indexOf(el);
@@ -15,7 +15,7 @@
   const reveal = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) entry.target.classList.add('is-in');
-      else if (entry.target.matches('.px-divider, .px-sym-stage')) entry.target.classList.remove('is-in');
+      else if (entry.target.matches('.px-divider, .px-sym-stage, .px-tf-glyph')) entry.target.classList.remove('is-in');
     });
   }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
   revealables.forEach((el) => reveal.observe(el));
@@ -111,16 +111,6 @@
     const heroOut = hero ? hero.getBoundingClientRect().bottom < mid : true;
     const beforeEnd = closing ? closing.getBoundingClientRect().top > mid : true;
     nav.classList.toggle('is-off', !(heroOut && beforeEnd));
-  }
-
-  // Symbol system modes.
-  const stage = document.querySelector('.px-sym-stage');
-  if (stage) {
-    const tabs = [...stage.querySelectorAll('[role="tab"]')];
-    tabs.forEach((tab) => tab.addEventListener('click', () => {
-      stage.dataset.mode = tab.dataset.mode;
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-    }));
   }
 
   // Key-visual hotspots, auto-advancing until the visitor picks one.
