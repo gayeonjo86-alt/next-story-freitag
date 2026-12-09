@@ -988,3 +988,20 @@ button.gx-tile { cursor: zoom-in; }
   .jt-steps li:not(.is-on) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .jt.is-final .jt-road-lane { animation: none; } }
+
+/* --- Scroll graphic: thin lane across the top with a small N (replaces the chapter index) --- */
+.px-index, .page-progress { display: none !important; }
+.px-lane {
+  position: fixed; z-index: 12; left: 0; right: 0; top: 0; height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(160,160,160,.35) 0 14px, transparent 14px 24px);
+  pointer-events: none;
+}
+.px-lane-done {
+  position: absolute; inset: 0 auto 0 0; width: calc(var(--lane-p, 0) * 100%);
+  background: repeating-linear-gradient(90deg, var(--blue) 0 14px, transparent 14px 24px);
+}
+.px-lane-n {
+  position: absolute; top: 4px; left: calc(var(--lane-p, 0) * 100%);
+  width: 10px; height: 11px; translate: -50% 0;
+}
+.px-lane-n path { fill: var(--blue); }

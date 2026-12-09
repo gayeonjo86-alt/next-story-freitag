@@ -8,7 +8,7 @@
   <title>Nextstory</title>
   <link rel="stylesheet" href="showcase.css?v=6">
   <link rel="stylesheet" href="showcase-grid.css?v=3">
-  <link rel="stylesheet" href="showcase-plus.css?v=8">
+  <link rel="stylesheet" href="showcase-plus.css?v=9">
   <script>if (/[?&]grid\b/.test(location.search)) document.documentElement.classList.add('show-grid');</script>
   <script src="showcase.js?v=5" defer></script>
 </head>
@@ -405,6 +405,7 @@
   </main>
   <!-- Chapter index and view cursor (new) -->
   <nav class="px-index" aria-label="챕터 이동" hidden><ol></ol></nav>
+  <div class="px-lane" aria-hidden="true"><span class="px-lane-done"></span><svg class="px-lane-n" viewBox="100 50 520 570"><path fill-rule="evenodd" d="M120 200L148 160L210 160L452 438L452 205L418 205L512 63L606 205L557 205L557 565L525 603L425 603L218 345L218 565L190 603L120 603Z M253 281L268 268L312 320L296 333Z M330 372L346 358L393 414L376 429Z M160 422L183 422L183 503L160 503Z"/></svg></div>
   <div class="px-cursor" aria-hidden="true"><span>VIEW</span></div>
 
   <template id="imac-screen">
@@ -449,6 +450,6 @@
       reduce.addEventListener('change', sync);
     })();
   </script>
-  <script src="showcase-plus.js?v=4" defer></script>
+  <script src="showcase-plus.js?v=5" defer></script>
 </body>
 </html>

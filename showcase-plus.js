@@ -76,6 +76,8 @@
       flow.style.setProperty('--flow', p.toFixed(3));
       flowItems.forEach((li, i) => li.classList.toggle('is-on', p >= i / (flowItems.length - 1) - 0.001));
     }
+    const max = document.documentElement.scrollHeight - innerHeight;
+    root.style.setProperty('--lane-p', max > 0 ? (scrollY / max).toFixed(4) : 0);
     syncIndex();
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
