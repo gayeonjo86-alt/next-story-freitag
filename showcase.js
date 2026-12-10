@@ -120,7 +120,7 @@ reducedMotion.addEventListener('change', syncStoryPlayback);
 $$('[data-zoom]').forEach((button) => {
   button.addEventListener('click', () => {
     const image = $('img', button);
-    dialogImage.src = image.currentSrc || image.src;
+    dialogImage.src = button.dataset.zoomSrc || image.currentSrc || image.src;
     dialogImage.alt = image.alt;
     zoomTrigger = button;
     imageDialog.showModal();
